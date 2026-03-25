@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Conclusão e Próximos Passos</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background-color: #1e3a8a; /* Deep Blue Background */
+    }
+    .slide-container {
+        width: 100vw;
+        height: 100vh;
+        position: relative;
+        background-color: #1e3a8a;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        color: white;
+    }
+
+    /* Background Elements */
+    .bg-circle {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.1;
+        z-index: 0;
+    }
+    .circle-1 {
+        width: 600px;
+        height: 600px;
+        top: -200px;
+        right: -100px;
+        background-color: #ffffff;
+    }
+    .circle-2 {
+        width: 400px;
+        height: 400px;
+        bottom: -100px;
+        left: -100px;
+        background-color: #3b82f6;
+    }
+    
+    /* Content Wrapper */
+    .content-wrapper {
+        z-index: 10;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        padding: 60px 80px;
+    }
+
+    /* Hero Section */
+    .hero-section {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .pre-title {
+        font-family: 'Roboto', sans-serif;
+        font-size: 24px;
+        font-weight: 300;
+        color: #93c5fd; /* Blue-300 */
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        margin-bottom: 10px;
+    }
+
+    .main-title {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 900;
+        font-size: 56px;
+        line-height: 1.1;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+    }
+
+    .highlight-text {
+        color: #3b82f6; /* Blue-500 */
+        background-color: rgba(255, 255, 255, 0.1);
+        padding: 0 10px;
+        border-radius: 8px;
+    }
+
+    .subtitle {
+        font-family: 'Roboto', sans-serif;
+        font-size: 20px;
+        color: #e2e8f0;
+        max-width: 800px;
+        margin: 0 auto;
+        line-height: 1.5;
+    }
+
+    /* Integration Visuals */
+    .integration-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+        margin: 40px 0;
+    }
+
+    .tech-icon-box {
+        width: 80px;
+        height: 80px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        color: #60a5fa;
+        transition: transform 0.3s ease;
+    }
+
+    .tech-icon-box:hover {
+        transform: scale(1.1);
+        background-color: rgba(255, 255, 255, 0.2);
+        color: white;
+    }
+
+    .connector-line {
+        width: 60px;
+        height: 2px;
+        background-color: #64748b;
+        position: relative;
+    }
+    
+    .connector-line::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        top: -4px;
+        width: 8px;
+        height: 8px;
+        border-right: 2px solid #64748b;
+        border-top: 2px solid #64748b;
+        transform: rotate(45deg);
+    }
+
+    /* CTA Section */
+    .cta-container {
+        width: 100%;
+        background-color: white;
+        border-radius: 20px;
+        padding: 30px 50px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+    }
+
+    .cta-left {
+        flex: 1;
+    }
+
+    .cta-title {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 800;
+        font-size: 28px;
+        color: #1e3a8a;
+        margin-bottom: 5px;
+    }
+
+    .cta-desc {
+        font-family: 'Roboto', sans-serif;
+        font-size: 16px;
+        color: #64748b;
+    }
+
+    .steps-grid {
+        display: flex;
+        gap: 20px;
+    }
+
+    .step-pill {
+        background-color: #eff6ff;
+        color: #2563eb;
+        padding: 10px 20px;
+        border-radius: 50px;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 600;
+        font-size: 14px;
+        border: 1px solid #bfdbfe;
+        display: flex;
+        align-items: center;
+    }
+
+    .step-number {
+        background-color: #2563eb;
+        color: white;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        margin-right: 10px;
+    }
+
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="bg-circle circle-1"></div>
+<div class="bg-circle circle-2"></div>
+<div class="content-wrapper">
+<!-- Hero Section -->
+<div class="hero-section">
+<p class="pre-title">Conclusão</p>
+<h1 class="main-title">
+                A Odontologia Digital<br/>
+<span class="highlight-text">Não é o Futuro</span> — É o Presente
+            </h1>
+<p class="subtitle">
+                A tecnologia já transformou a previsibilidade clínica e a experiência do paciente. 
+                O fluxo digital integra diagnóstico, planejamento e execução com precisão absoluta.
+            </p>
+</div>
+<!-- Integration Visuals -->
+<div class="integration-row">
+<div class="tech-icon-box">
+<i class="fas fa-eye"></i> <!-- Capture -->
+</div>
+<div class="connector-line"></div>
+<div class="tech-icon-box">
+<i class="fas fa-laptop-medical"></i> <!-- Design -->
+</div>
+<div class="connector-line"></div>
+<div class="tech-icon-box">
+<i class="fas fa-cogs"></i> <!-- Manufacture -->
+</div>
+<div class="connector-line"></div>
+<div class="tech-icon-box" style="background-color: rgba(16, 185, 129, 0.2); color: #34d399; border-color: rgba(16, 185, 129, 0.4);">
+<a href="../index.html"><i class="fas fa-smile-beam"></i></a> 
+<!-- Result -->
+</div>
+</div>
+<!-- CTA Section -->
+<div class="cta-container">
+<div class="cta-left">
+<h2 class="cta-title">Próximos Passos</h2>
+<p class="cta-desc">Inicie sua transformação digital hoje:</p>
+</div>
+<div class="steps-grid">
+<div class="step-pill">
+<span class="step-number">1</span>
+                    Avaliar Fluxo
+                </div>
+<div class="step-pill">
+<span class="step-number">2</span>
+                    Adotar IOS
+                </div>
+<div class="step-pill">
+<span class="step-number">3</span>
+                    Definir CAD
+                </div>
+<div class="step-pill">
+<span class="step-number">4</span>
+                    Integrar CAM
+                </div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

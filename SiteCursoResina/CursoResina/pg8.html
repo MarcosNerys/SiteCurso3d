@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CAM: Fresagem x Impressão 3D</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #f0f0f0;
+             }
+             
+        /* .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        } */
+        
+        /* Header Section */
+        .header {
+            padding: 30px 60px 10px 60px;
+            text-align: center;
+            z-index: 10;
+        }
+        
+        .title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 44px;
+            color: #1e293b;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: #3b82f6;
+        }
+
+        /* Main Content Grid */
+        .content-grid {
+            display: flex;
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        /* Columns */
+        .col-left {
+            flex: 1;
+            background-color: #f1f5f9; /* Slate-100 */
+            padding: 30px 50px 40px 60px;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #cbd5e1;
+            position: relative;
+        }
+
+        .col-right {
+            flex: 1;
+            background-color: #e0f2fe; /* Sky-50 */
+            padding: 30px 60px 40px 50px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Column Headers */
+        .col-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(0,0,0,0.1);
+        }
+
+        .col-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 28px;
+            margin-left: 15px;
+        }
+
+        .text-subtractive {
+            color: #475569; /* Slate-600 */
+        }
+
+        .text-additive {
+            color: #0284c7; /* Sky-600 */
+        }
+
+        .col-icon {
+            font-size: 32px;
+        }
+
+        /* Feature List */
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .feature-icon {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            margin-right: 12px;
+            flex-shrink: 0;
+            margin-top: 2px;
+            color: inherit;
+        }
+
+        .feature-content h4 {
+            margin: 0 0 3px 0;
+            font-size: 18px;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .feature-content p {
+            margin: 0;
+            font-size: 15px;
+            color: #64748b;
+            line-height: 1.4;
+        }
+
+        /* Image Box */
+        .image-box {
+            margin-top: auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            height: 200px;
+            position: relative;
+            background-color: white;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 8px 15px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            color: white;
+        }
+
+        .caption-subtractive {
+            background-color: rgba(71, 85, 105, 0.9);
+        }
+
+        .caption-additive {
+            background-color: rgba(2, 132, 199, 0.9);
+        }
+
+        /* VS Badge */
+        .vs-badge {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            background-color: #0f172a;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 16px;
+            z-index: 20;
+            border: 4px solid #ffffff;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        /* Application Tags */
+        .app-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .app-tag {
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+            font-family: 'Roboto', sans-serif;
+            text-transform: uppercase;
+        }
+        
+        .tag-sub {
+            background-color: #e2e8f0;
+            color: #475569;
+        }
+        
+        .tag-add {
+            background-color: #bae6fd;
+            color: #0284c7;
+        }
+
+    </style>
+</head>
+<body>
+<a href="../CursoResina/pg10.html"><div class="slide-container">
+<div class="header">
+<h1 class="title">CAM: Fresagem x Impressão 3D</h1>
+</div>
+<div class="content-grid">
+<!-- Left Column: Milling (Subtractive) -->
+<div class="col-left">
+<div class="col-header">
+<i class="fas fa-cogs col-icon text-subtractive"></i>
+<h2 class="col-title text-subtractive">Fresagem (Subtrativa)</h2>
+</div>
+<div class="feature-item text-subtractive">
+<div class="feature-icon"><i class="fas fa-cube"></i></div>
+<div class="feature-content">
+<h4>Desgaste de Bloco Sólido</h4>
+<p>Remoção de material de discos pré-sinterizados (zircônia, cerâmica, PMMA) ou blocos metálicos.</p>
+</div>
+</div>
+<div class="feature-item text-subtractive">
+<div class="feature-icon"><i class="fas fa-gem"></i></div>
+<div class="feature-content">
+<h4>Alta Resistência e Estética</h4>
+<p>Ideal para materiais definitivos como zircônia e dissilicato de lítio. Excelente acabamento superficial.</p>
+</div>
+</div>
+<div class="feature-item text-subtractive">
+<div class="feature-icon"><i class="fas fa-microchip"></i></div>
+<div class="feature-content">
+<h4>Estratégia de Usinagem</h4>
+<p>Depende de eixos (4 ou 5) e brocas. Limitações em geometrias internas complexas (undercuts).</p>
+</div>
+</div>
+<div class="app-tags">
+<span class="app-tag tag-sub">Coroas</span>
+<span class="app-tag tag-sub">Zircônia</span>
+<span class="app-tag tag-sub">Definitivos</span>
+</div>
+<div class="image-box" style="margin-top: 20px;">
+<img alt="Fresadora Odontológica" src="https://page.gensparksite.com/slides_images/a0e6c10f6cc3ffb8f98a211304f8621f.webp"/>
+<div class="image-caption caption-subtractive">
+<p>Fresagem de zircônia: precisão para reabilitações finais</p>
+</div>
+</div>
+</div>
+<!-- VS Badge in center -->
+<div class="vs-badge">VS</div>
+<!-- Right Column: 3D Printing (Additive) -->
+<div class="col-right">
+<div class="col-header">
+<i class="fas fa-print col-icon text-additive"></i>
+<h2 class="col-title text-additive">Impressão 3D (Aditiva)</h2>
+</div>
+<div class="feature-item text-additive">
+<div class="feature-icon"><i class="fas fa-layer-group"></i></div>
+<div class="feature-content">
+<h4>Camada por Camada</h4>
+<p>Construção do objeto por fotopolimerização de resinas líquidas (SLA/DLP/LCD).</p>
+</div>
+</div>
+<div class="feature-item text-additive">
+<div class="feature-icon"><i class="fas fa-tachometer-alt"></i></div>
+<div class="feature-content">
+<h4>Velocidade e Complexidade</h4>
+<p>Produz múltiplas peças simultaneamente. Sem restrições geométricas (cria formas complexas).</p>
+</div>
+</div>
+<div class="feature-item text-additive">
+<div class="feature-icon"><i class="fas fa-vial"></i></div>
+<div class="feature-content">
+<h4>Versatilidade de Resinas</h4>
+<p>Materiais específicos para modelos, guias, provisórios e placas miorrelaxantes.</p>
+</div>
+</div>
+<div class="app-tags">
+<span class="app-tag tag-add">Modelos</span>
+<span class="app-tag tag-add">Guias Cirúrgicos</span>
+<span class="app-tag tag-add">Provisórios</span>
+</div>
+<div class="image-box" style="margin-top: 20px;">
+<img alt="Impressora 3D Odontológica" src="https://page.gensparksite.com/slides_images/d20451232022476f7e64a55ec88a46fd.webp"/>
+<div class="image-caption caption-additive">
+<p>Impressão 3D: agilidade para modelos e guias</p>
+</div>
+</div>
+</div>
+</div>
+</div></a>
+</body>
+</html>

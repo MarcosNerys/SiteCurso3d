@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+    body { margin:0; background:#ffffff; }
+    .slide{
+      width:100vw; 
+      height: 100vh;
+      display:flex;
+      font-family:"Source Sans 3","Open Sans",Arial,sans-serif;
+      color:#0f172a; background:#ffffff;
+    }
+    .title-font{ font-family:"Montserrat",Arial,sans-serif; }
+  </style>
+</head>
+<body>
+<div class="slide">
+<!-- Left visual rail -->
+<div class="h-full" style="width:88px;background:#0b2a5b;"></div>
+<!-- Main -->
+<div class="flex-1 h-full flex">
+<!-- Content -->
+<div class="flex-1 h-full px-14 py-12 flex flex-col" style="background:#ffffff;">
+<!-- Header -->
+<div class="flex items-start justify-between">
+<div class="flex items-center space-x-3">
+    <a href="../software/orient.html">
+<div class="flex items-center justify-center rounded-lg" style="width:44px;height:44px;background:#e9f7f1;border:1px solid #bfe8d4;">
+<i class="fa-solid fa-sliders" style="color:#0f9d74;font-size:20px;"></i>
+</div></a>
+<div class="flex flex-col">
+<p class="text-sm tracking-wide" style="color:#334155;">Parâmetros • Calibração • Controle dimensional</p>
+<p class="text-xs" style="color:#64748b;">Padrões iniciais para resina (odontologia) — ajuste por resina/impressora</p>
+</div>
+</div>
+<div class="flex items-center space-x-2">
+<div class="rounded-full" style="width:10px;height:10px;background:#0f9d74;"></div>
+<p class="text-sm" style="color:#334155;">Setup técnico</p>
+</div>
+</div>
+<!-- Title -->
+<div class="mt-7">
+<p class="title-font text-4xl" style="font-weight:800;color:#0b2a5b;">Parâmetros e calibração essenciais</p>
+<p class="mt-2 text-lg" style="color:#334155;max-width:1060px;">
+          Defina um <span style="font-weight:700;color:#0f172a;">baseline</span> reprodutível e valide com testes simples para garantir
+          <span style="font-weight:700;color:#0f172a;">detalhe</span>, <span style="font-weight:700;color:#0f172a;">adesão</span> e
+          <span style="font-weight:700;color:#0f172a;">precisão dimensional</span> antes de produzir guias, modelos e splints.
+        </p>
+</div>
+<!-- Main grid -->
+<div class="mt-6 flex-1 grid grid-cols-12 gap-8">
+<!-- Left: Parameter cards -->
+<div class="col-span-7 flex flex-col space-y-6">
+<!-- Card: Resolution -->
+<div class="rounded-2xl p-6" style="background:#ffffff;border:1px solid #e2e8f0;">
+<div class="flex items-start justify-between">
+<div class="flex items-center space-x-3">
+<div class="flex items-center justify-center rounded-lg" style="width:44px;height:44px;background:#f1f5f9;border:1px solid #e2e8f0;">
+<i class="fa-solid fa-layer-group" style="color:#0b2a5b;font-size:18px;"></i>
+</div>
+<div>
+<p class="text-base" style="font-weight:800;color:#0f172a;">Resolução (Layer height)</p>
+<p class="text-xs" style="color:#64748b;">Equilíbrio entre detalhe, tempo e risco de falha</p>
+</div>
+</div>
+<div class="rounded-full px-3 py-1" style="background:#eef2ff;border:1px solid #c7d2fe;">
+<p class="text-xs" style="color:#3730a3;font-weight:800;">PRECISÃO</p>
+</div>
+</div>
+<div class="mt-4 grid grid-cols-2 gap-4">
+<div class="rounded-xl p-4" style="background:#f8fafc;border:1px solid #e2e8f0;">
+<p class="text-sm" style="color:#0f172a;font-weight:900;">50 μm</p>
+<p class="text-xs mt-1" style="color:#64748b;">Padrão odontológico (produtividade + boa fidelidade)</p>
+<div class="mt-3 flex items-center space-x-2">
+<i class="fa-solid fa-circle-check" style="color:#0f9d74;font-size:14px;"></i>
+<p class="text-xs" style="color:#334155;">Modelos, bases e produção diária</p>
+</div>
+</div>
+<div class="rounded-xl p-4" style="background:#f8fafc;border:1px solid #e2e8f0;">
+<p class="text-sm" style="color:#0f172a;font-weight:900;">25 μm</p>
+<p class="text-xs mt-1" style="color:#64748b;">Alta precisão (detalhes finos + acabamento melhor)</p>
+<div class="mt-3 flex items-center space-x-2">
+<i class="fa-solid fa-circle-check" style="color:#0f9d74;font-size:14px;"></i>
+<p class="text-xs" style="color:#334155;">Indicações críticas e validações</p>
+</div>
+</div>
+</div>
+<div class="mt-4 rounded-xl px-4 py-3" style="background:#082247;border:1px solid rgba(255,255,255,0.12);">
+<div class="flex items-start space-x-3">
+<i class="fa-solid fa-circle-info" style="color:#a7f3d0;font-size:16px;margin-top:2px;"></i>
+<div>
+<p class="text-xs" style="color:#cbd5e1;">
+<span style="font-weight:800;color:#ffffff;">Regra prática:</span> reduza a camada apenas quando o ganho clínico for real (encaixe/detalhe) — e revalide exposição.
+                  </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Card: Exposure + Motion -->
+<div class="rounded-2xl p-6" style="background:#ffffff;border:1px solid #e2e8f0;">
+<div class="flex items-start justify-between">
+<div class="flex items-center space-x-3">
+<div class="flex items-center justify-center rounded-lg" style="width:44px;height:44px;background:#f1f5f9;border:1px solid #e2e8f0;">
+<i class="fa-solid fa-bolt" style="color:#0b2a5b;font-size:18px;"></i>
+</div>
+<div>
+<p class="text-base" style="font-weight:800;color:#0f172a;">Exposição + movimento (baseline)</p>
+<p class="text-xs" style="color:#64748b;">Comece pelo perfil do fabricante e ajuste com teste de exposição</p>
+</div>
+</div>
+<div class="rounded-full px-3 py-1" style="background:#e9f7f1;border:1px solid #bfe8d4;">
+<p class="text-xs" style="color:#0f9d74;font-weight:800;">PROCESSO</p>
+</div>
+</div>
+<div class="mt-4 grid grid-cols-12 gap-4">
+<!-- Exposure block -->
+<div class="col-span-7 rounded-xl p-4" style="background:#f8fafc;border:1px solid #e2e8f0;">
+<div class="flex items-center justify-between">
+<p class="text-sm" style="color:#0f172a;font-weight:900;">Exposição</p>
+<p class="text-xs" style="color:#64748b;">(valores típicos)</p>
+</div>
+<div class="mt-3 space-y-2">
+<div class="flex items-center justify-between rounded-lg px-3 py-2" style="background:#ffffff;border:1px solid #e2e8f0;">
+<p class="text-sm" style="color:#334155;"><span style="font-weight:800;color:#0f172a;">Bottom exposure</span></p>
+<p class="text-sm" style="color:#0f172a;font-weight:900;">25–40 s</p>
+</div>
+<div class="flex items-center justify-between rounded-lg px-3 py-2" style="background:#ffffff;border:1px solid #e2e8f0;">
+<p class="text-sm" style="color:#334155;"><span style="font-weight:800;color:#0f172a;">Normal exposure</span></p>
+<p class="text-sm" style="color:#0f172a;font-weight:900;">1,8–3,0 s</p>
+</div>
+<div class="flex items-center justify-between rounded-lg px-3 py-2" style="background:#ffffff;border:1px solid #e2e8f0;">
+<p class="text-sm" style="color:#334155;"><span style="font-weight:800;color:#0f172a;">Bottom layers</span></p>
+<p class="text-sm" style="color:#0f172a;font-weight:900;">4–6</p>
+</div>
+</div>
+<div class="mt-3 flex items-start space-x-3">
+<i class="fa-solid fa-triangle-exclamation" style="color:#f59e0b;font-size:16px;margin-top:2px;"></i>
+<p class="text-xs" style="color:#64748b;">
+                    Subexposição → fragilidade/falhas. Superexposição → perda de detalhe e “fechamento” de microgeometrias.
+                  </p>
+</div>
+</div>
+<!-- Motion block -->
+<div class="col-span-5 rounded-xl p-4" style="background:#f8fafc;border:1px solid #e2e8f0;">
+<div class="flex items-center justify-between">
+<p class="text-sm" style="color:#0f172a;font-weight:900;">Movimento (Lift)</p>
+<p class="text-xs" style="color:#64748b;">(referência)</p>
+</div>
+<div class="mt-3 space-y-2">
+<div class="flex items-center justify-between rounded-lg px-3 py-2" style="background:#ffffff;border:1px solid #e2e8f0;">
+<p class="text-xs" style="color:#334155;"><span style="font-weight:800;color:#0f172a;">Lift distance</span></p>
+<p class="text-sm" style="color:#0f172a;font-weight:900;">5–8 mm</p>
+</div>
+<div class="flex items-center justify-between rounded-lg px-3 py-2" style="background:#ffffff;border:1px solid #e2e8f0;">
+<p class="text-xs" style="color:#334155;"><span style="font-weight:800;color:#0f172a;">Lift speed</span></p>
+<p class="text-sm" style="color:#0f172a;font-weight:900;">40–80 mm/min</p>
+</div>
+</div>
+<div class="mt-3 rounded-lg px-3 py-2" style="background:#ffffff;border:1px solid #e2e8f0;">
+<p class="text-xs" style="color:#64748b;">
+<span style="font-weight:800;color:#0f172a;">Objetivo:</span> reduzir “peel force” sem aumentar tempo desnecessariamente.
+                  </p>
+</div>
+</div>
+</div>
+<div class="mt-4 rounded-xl px-4 py-3" style="background:#0f9d74;">
+<p class="text-sm" style="color:#ffffff;">
+<span style="font-weight:900;">Padrão de laboratório:</span> documente perfil (resina + camada + exposição + temperatura) para rastreabilidade.
+              </p>
+</div>
+</div>
+</div>
+<!-- Right: Calibration tests + chart -->
+<div class="col-span-5 flex flex-col space-y-6">
+<!-- Calibration tests -->
+    <a href="../software/obj.html">
+<div class="rounded-2xl p-6" style="background:#0b2a5b;">
+<div class="flex items-center space-x-3">
+<div class="flex items-center justify-center rounded-lg" style="width:44px;height:44px;background:#0f9d74;">
+<i class="fa-solid fa-vial-circle-check" style="color:#ffffff;font-size:18px;"></i>
+</div>
+<div>
+<p class="title-font text-base" style="font-weight:800;color:#ffffff;">Testes de calibração (antes de produzir)</p>
+<p class="text-xs" style="color:#cbd5e1;">Rápidos, repetíveis e fáceis de treinar em equipe</p>
+</div>
+</div>
+<div class="mt-5 space-y-3">
+<div class="rounded-xl px-4 py-3" style="background:#082247;border:1px solid rgba(255,255,255,0.12);">
+<div class="flex items-start space-x-3">
+<i class="fa-solid fa-grid-2" style="color:#a7f3d0;font-size:16px;margin-top:2px;"></i>
+<div>
+<p class="text-sm" style="color:#ffffff;font-weight:900;">1) Exposure test (ex.: AmeraLabs)</p>
+<p class="text-xs mt-1" style="color:#cbd5e1;">Avalia definição de detalhes, textos finos e microfuros. Ajuste “Normal exposure”.</p>
+</div>
+</div>
+</div>
+<div class="rounded-xl px-4 py-3" style="background:#082247;border:1px solid rgba(255,255,255,0.12);">
+<div class="flex items-start space-x-3">
+<i class="fa-solid fa-ruler" style="color:#a7f3d0;font-size:16px;margin-top:2px;"></i>
+<div>
+<p class="text-sm" style="color:#ffffff;font-weight:900;">2) Cubo dimensional (10–20 mm)</p>
+<p class="text-xs mt-1" style="color:#cbd5e1;">Medir com paquímetro. Tolerância alvo: <span style="font-weight:900;color:#ffffff;">±0,05–0,1 mm</span> (dependente da indicação).</p>
+</div>
+</div>
+</div>
+<div class="rounded-xl px-4 py-3" style="background:#082247;border:1px solid rgba(255,255,255,0.12);">
+<div class="flex items-start space-x-3">
+<i class="fa-solid fa-anchor" style="color:#a7f3d0;font-size:16px;margin-top:2px;"></i>
+<div>
+<p class="text-sm" style="color:#ffffff;font-weight:900;">3) Teste de adesão da base</p>
+<p class="text-xs mt-1" style="color:#cbd5e1;">Se descolar: ajuste bottom exposure, bottom layers e nivelamento da plataforma.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-5 rounded-xl px-4 py-3" style="background:#0f9d74;">
+<p class="text-sm" style="color:#ffffff;">
+<span style="font-weight:900;">Resultado esperado:</span> perfil “estável” (sem falhas) + dimensões consistentes.
+              </p>
+</div>
+</div></a>
+<!-- Mini chart card -->
+<div class="rounded-2xl p-6" style="background:#ffffff;border:1px solid #e2e8f0;">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<i class="fa-solid fa-chart-column" style="color:#0b2a5b;font-size:16px;"></i>
+<p class="text-sm uppercase tracking-wider" style="color:#64748b;font-weight:800;">Leitura rápida</p>
+</div>
+<div class="flex items-center space-x-2">
+<div class="rounded-full" style="width:8px;height:8px;background:#0f9d74;"></div>
+<p class="text-xs" style="color:#64748b;">Trade-offs</p>
+</div>
+</div>
+<div class="mt-3" style="height:210px;">
+<canvas id="tradeoffChart" style="width:100%;height:210px;"></canvas>
+</div>
+<div class="mt-3 grid grid-cols-2 gap-3">
+<div class="rounded-xl px-4 py-3" style="background:#f8fafc;border:1px solid #e2e8f0;">
+<p class="text-xs" style="color:#64748b;"><span style="font-weight:900;color:#0f172a;">25 μm:</span> mais detalhe</p>
+<p class="text-xs mt-1" style="color:#64748b;">mais tempo + maior sensibilidade a variações</p>
+</div>
+<div class="rounded-xl px-4 py-3" style="background:#f8fafc;border:1px solid #e2e8f0;">
+<p class="text-xs" style="color:#64748b;"><span style="font-weight:900;color:#0f172a;">50 μm:</span> mais throughput</p>
+<p class="text-xs mt-1" style="color:#64748b;">melhor para rotina e lotes</p>
+</div>
+</div>
+</div>
+<!-- Quick SOP note -->
+<div class="rounded-2xl p-6" style="background:#f8fafc;border:1px solid #e2e8f0;">
+<div class="flex items-center space-x-3">
+<div class="flex items-center justify-center rounded-lg" style="width:44px;height:44px;background:#ffffff;border:1px solid #e2e8f0;">
+<i class="fa-solid fa-clipboard-check" style="color:#0b2a5b;font-size:18px;"></i>
+</div>
+<div>
+<p class="title-font text-base" style="font-weight:800;color:#0f172a;">Padronize e registre</p>
+<p class="text-xs" style="color:#64748b;">Transforme parâmetros em POP/SOP para treinar equipe</p>
+</div>
+</div>
+<div class="mt-4 space-y-2">
+<div class="flex items-start space-x-3">
+<i class="fa-solid fa-circle-check" style="color:#0f9d74;font-size:16px;margin-top:2px;"></i>
+<p class="text-sm" style="color:#334155;">1 resina = 1 perfil validado (camada + exposição + pós-cura)</p>
+</div>
+<div class="flex items-start space-x-3">
+<i class="fa-solid fa-circle-check" style="color:#0f9d74;font-size:16px;margin-top:2px;"></i>
+<p class="text-sm" style="color:#334155;">Revalide após troca de resina, display, FEP e mudanças sazonais</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="pt-5 flex items-center justify-between" style="border-top:1px solid #e2e8f0;">
+<p class="text-xs" style="color:#64748b;">Observação: valores são referência inicial. Siga o fabricante da resina/impressora e valide com testes.</p>
+<p class="text-xs" style="color:#64748b;">Slide 9 • Parâmetros</p>
+</div>
+</div>
+<!-- Right accent panel -->
+<div class="h-full" style="width:74px;background:#f1f5f9;border-left:1px solid #e2e8f0;">
+<div class="h-full flex flex-col justify-between items-center py-10">
+<div class="flex flex-col items-center space-y-10">
+<div class="rounded-full" style="width:12px;height:12px;background:#0f9d74;"></div>
+<div class="rounded-full" style="width:12px;height:12px;background:#0b2a5b;"></div>
+<div class="rounded-full" style="width:12px;height:12px;background:#cbd5e1;"></div>
+</div>
+<div class="transform -rotate-90">
+<p class="text-xs tracking-widest" style="color:#94a3b8;">CALIBRAÇÃO • PARÂMETROS • CONTROLE</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  const ctx = document.getElementById('tradeoffChart');
+  const chart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['25 μm', '50 μm'],
+      datasets: [
+        {
+          label: 'Detalhe/Acabamento',
+          data: [9, 7],
+          backgroundColor: '#0f9d74'
+        },
+        {
+          label: 'Velocidade/Throughput',
+          data: [5, 9],
+          backgroundColor: '#0b2a5b'
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: { boxWidth: 10, color: '#334155', font: { family: 'Source Sans 3', size: 11, weight: '600' } }
+        },
+        tooltip: { enabled: true }
+      },
+      scales: {
+        x: {
+          ticks: { color: '#64748b', font: { family: 'Source Sans 3', size: 12 } },
+          grid: { display: false }
+        },
+        y: {
+          min: 0, max: 10,
+          ticks: { stepSize: 2, color: '#64748b', font: { family: 'Source Sans 3', size: 11 } },
+          grid: { color: '#e2e8f0' }
+        }
+      }
+    }
+  });
+</script>
+</body>
+</html>

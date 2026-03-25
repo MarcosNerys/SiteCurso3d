@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tipos de Fluxo de Trabalho</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #f8fafc;
+        }
+        /* .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        } */
+
+        /* Header */
+        .header {
+            padding: 40px 60px 20px 60px;
+            z-index: 10;
+        }
+        
+        .title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 48px;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-family: 'Roboto', sans-serif;
+            font-size: 22px;
+            color: #64748b;
+            font-weight: 300;
+        }
+
+        /* Main Content */
+        .cards-container {
+            display: flex;
+            flex: 1;
+            padding: 20px 60px 60px 60px;
+            justify-content: space-between;
+            gap: 30px;
+            z-index: 10;
+        }
+
+        .flow-card {
+            flex: 1;
+            border-radius: 16px;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            background-color: white;
+        }
+
+        /* Card Headers */
+        .card-header {
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .trad-header { background-color: #f1f5f9; color: #475569; }
+        .hyb-header { background-color: #f5f3ff; color: #7c3aed; }
+        .digi-header { background-color: #eff6ff; color: #2563eb; }
+
+        .card-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Card Body - Flow Steps */
+        .card-body {
+            flex: 1;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: white;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .step-item:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Connecting Lines */
+        .step-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 20px; /* Center of icon width roughly */
+            top: 40px;
+            height: 25px; /* Gap distance */
+            width: 2px;
+            background-color: #e2e8f0;
+        }
+
+        .step-icon-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 16px;
+            flex-shrink: 0;
+            z-index: 2;
+        }
+
+        /* Specific Step Colors */
+        .step-manual { background-color: #f1f5f9; color: #64748b; }
+        .step-tech { background-color: #dbeafe; color: #2563eb; }
+        .step-mixed { background-color: #ede9fe; color: #7c3aed; }
+
+        .step-text {
+            font-family: 'Roboto', sans-serif;
+            font-size: 16px;
+            color: #334155;
+            font-weight: 500;
+        }
+
+        /* Card Footer */
+        .card-footer {
+            padding: 15px;
+            text-align: center;
+            font-family: 'Roboto', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .trad-footer { background-color: #f8fafc; color: #64748b; border-top: 2px solid #cbd5e1; }
+        .hyb-footer { background-color: #fafafe; color: #7c3aed; border-top: 2px solid #ddd6fe; }
+        .digi-footer { background-color: #f0f9ff; color: #2563eb; border-top: 2px solid #bfdbfe; }
+
+        /* Badge/Label */
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .badge-low { background-color: #fee2e2; color: #dc2626; }
+        .badge-med { background-color: #fef3c7; color: #d97706; }
+        .badge-high { background-color: #dcfce7; color: #16a34a; }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Header -->
+<div class="header">
+    <a href="../"><i class="fas fa-book-open" style="color: #0ea5e9; font-size: 40px; width: 100%;"></i></a>
+<h1 class="title">Tipos de Fluxo de Trabalho</h1>
+<p class="subtitle">Comparação dos métodos de produção na odontologia</p>
+</div>
+<!-- Cards Container -->
+<div class="cards-container">
+<!-- Card 1: Tradicional -->
+<div class="flow-card">
+<div class="card-header trad-header">
+<i class="fas fa-hand-holding-medical card-icon"></i>
+<h2 class="card-title">Tradicional</h2>
+</div>
+<div class="card-body">
+<div class="step-item">
+<div class="step-icon-box step-manual"><i class="fas fa-teeth-open"></i></div>
+<p class="step-text">Moldagem Física (Alginato)</p>
+</div>
+<div class="step-item">
+<div class="step-icon-box step-manual"><i class="fas fa-cube"></i></div>
+<p class="step-text">Modelo de Gesso</p>
+</div>
+<div class="step-item">
+<div class="step-icon-box step-manual"><i class="fas fa-tools"></i></div>
+<p class="step-text">Enceramento Manual</p>
+</div>
+<div class="step-item">
+<div class="step-icon-box step-manual"><i class="fas fa-gem"></i></div>
+<p class="step-text">Fundição / Prensagem</p>
+</div>
+</div>
+<div class="card-footer trad-footer">
+<p><span class="status-badge badge-low">Analógico</span><br/>Maior risco de distorção</p>
+</div>
+</div>
+<!-- Card 2: Híbrido -->
+<div class="flow-card">
+<div class="card-header hyb-header">
+<a href="./pg12.html"><i class="fas fa-random card-icon"></i></a>
+<h2 class="card-title">Híbrido</h2>
+</div>
+<div class="card-body">
+<div class="step-item">
+<div class="step-icon-box step-manual"><i class="fas fa-teeth-open"></i></div>
+<p class="step-text">Moldagem Física</p>
+</div>
+<div class="step-item">
+<div class="step-icon-box step-manual"><i class="fas fa-cube"></i></div>
+<p class="step-text">Modelo de Gesso</p>
+</div>
+<div class="step-item">
+<div class="step-icon-box step-mixed"><i class="fas fa-scanner-gun"></i></div> <!-- Representing scanner -->
+<p class="step-text">Scanner de Bancada</p>
+</div>
+<div class="step-item">
+<div class="step-icon-box step-tech"><i class="fas fa-laptop-code"></i></div>
+<p class="step-text">CAD / CAM</p>
+</div>
+</div>
+<div class="card-footer hyb-footer">
+<p><span class="status-badge badge-med">Semi-Digital</span><br/>Transição gradual</p>
+</div>
+</div>
+<!-- Card 3: 100% Digital -->
+<div class="flow-card">
+<div class="card-header digi-header">
+<a href="../AppFluxoImpressao/pg10.html"><i class="fas fa-wifi card-icon"></i></a>
+<h2 class="card-title">100% Digital</h2>
+</div>
+<div class="card-body">
+<div class="step-item">
+<div class="step-icon-box step-tech"><i class="fas fa-wand-magic-sparkles"></i></div>
+<p class="step-text">Scanner Intraoral</p>
+</div>
+<div class="step-item">
+<div class="step-icon-box step-tech"><i class="fas fa-file-code"></i></div>
+<p class="step-text">Arquivo STL / PLY</p>
+</div>
+<div class="step-item">
+<div class="step-icon-box step-tech"><i class="fas fa-laptop-medical"></i></div>
+<p class="step-text">Projeto CAD</p>
+</div>
+<div class="step-item">
+<div class="step-icon-box step-tech"><i class="fas fa-print"></i></div>
+<p class="step-text">Fresagem / Impressão 3D</p>
+</div>
+</div>
+<div class="card-footer digi-footer">
+<p><span class="status-badge badge-high">Full Digital</span><br/>Máxima precisão</p>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light" style=""><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso Completo - Impressão 3D em Resina</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg-color: #0a0a1a;
+        --card-bg: #12122a;
+        --text-main: #e0e0ff;
+        --text-muted: #a0a0cc;
+        --accent-purple: #6c63ff;
+        --accent-cyan: #00d4ff;
+        --accent-gold: #ffd700;
+        --danger: #ff4757;
+        --success: #2ed573;
+        --warning: #ffa502;
+        --info: #1e90ff;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: var(--bg-color);
+        color: var(--text-main);
+        font-family: 'Inter', sans-serif;
+        line-height: 1.6;
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0;
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3a 100%);
+        padding: 80px 20px;
+        text-align: center;
+        border-bottom: 2px solid var(--accent-purple);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan), var(--accent-gold));
+      }
+
+      .badge {
+        background: rgba(108, 99, 255, 0.2);
+        color: var(--accent-cyan);
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 0.9em;
+        font-weight: 600;
+        border: 1px solid var(--accent-purple);
+        display: inline-block;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 10px;
+        background: linear-gradient(90deg, #fff, var(--accent-cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        line-height: 1.2;
+      }
+
+      .subtitle {
+        font-size: 1.5rem;
+        color: var(--text-muted);
+        margin-bottom: 30px;
+        font-weight: 300;
+      }
+
+      .impact-quote {
+        font-size: 1.2rem;
+        color: var(--accent-gold);
+        font-style: italic;
+        border-left: 3px solid var(--accent-gold);
+        padding-left: 20px;
+        display: inline-block;
+        max-width: 600px;
+        margin-top: 20px;
+      }
+
+      /* Navigation */
+      .toc {
+        background: var(--card-bg);
+        margin: 40px 20px;
+        padding: 30px;
+        border-radius: 12px;
+        border: 1px solid #2a2a4a;
+      }
+
+      .toc h2 {
+        color: var(--accent-purple);
+        margin-bottom: 20px;
+        font-size: 1.4rem;
+      }
+
+      .toc-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 15px;
+      }
+
+      .toc-item {
+        color: var(--text-muted);
+        text-decoration: none;
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 6px;
+        transition: all 0.2s;
+        border-left: 2px solid transparent;
+      }
+
+      .toc-item:hover {
+        background: rgba(255, 255, 255, 0.06);
+        border-left-color: var(--accent-cyan);
+        color: #fff;
+      }
+
+      /* Content Sections */
+      section {
+        padding: 60px 20px;
+        border-bottom: 1px solid #1a1a3a;
+      }
+
+      .phase-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 40px;
+        background: linear-gradient(90deg, rgba(108, 99, 255, 0.1) 0%, transparent 100%);
+        padding: 20px;
+        border-radius: 8px;
+        border-left: 4px solid var(--accent-purple);
+      }
+
+      .phase-number {
+        font-size: 4rem;
+        font-weight: 800;
+        color: rgba(255, 255, 255, 0.05);
+        margin-right: 20px;
+        line-height: 1;
+      }
+
+      .phase-title h2 {
+        font-size: 2rem;
+        color: #fff;
+        margin-bottom: 5px;
+      }
+
+      .phase-desc {
+        color: var(--accent-cyan);
+        font-weight: 600;
+      }
+
+      h3 {
+        color: var(--text-main);
+        margin: 30px 0 15px;
+        font-size: 1.4rem;
+        border-bottom: 1px solid #2a2a4a;
+        padding-bottom: 10px;
+      }
+
+      p {
+        margin-bottom: 15px;
+        color: var(--text-muted);
+      }
+
+      /* Cards and Boxes */
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin: 20px 0;
+      }
+
+      .card {
+        background: var(--card-bg);
+        padding: 25px;
+        border-radius: 10px;
+        border: 1px solid #2a2a4a;
+        position: relative;
+      }
+
+      .card h4 {
+        color: var(--accent-cyan);
+        margin-bottom: 10px;
+        font-size: 1.2rem;
+      }
+
+      /* Special Boxes */
+      .box {
+        padding: 20px;
+        border-radius: 8px;
+        margin: 25px 0;
+        border-left: 4px solid;
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .box-title {
+        font-weight: 800;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        display: block;
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+      }
+
+      .warning {
+        border-color: var(--warning);
+        background: rgba(255, 165, 2, 0.1);
+      }
+      .warning .box-title {
+        color: var(--warning);
+      }
+
+      .danger {
+        border-color: var(--danger);
+        background: rgba(255, 71, 87, 0.1);
+      }
+      .danger .box-title {
+        color: var(--danger);
+      }
+
+      .success {
+        border-color: var(--success);
+        background: rgba(46, 213, 115, 0.1);
+      }
+      .success .box-title {
+        color: var(--success);
+      }
+
+      .info {
+        border-color: var(--accent-cyan);
+        background: rgba(0, 212, 255, 0.1);
+      }
+      .info .box-title {
+        color: var(--accent-cyan);
+      }
+
+      /* Tables */
+      .table-container {
+        overflow-x: auto;
+        margin: 25px 0;
+        background: var(--card-bg);
+        border-radius: 8px;
+        border: 1px solid #2a2a4a;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+      }
+
+      th {
+        background: rgba(108, 99, 255, 0.2);
+        color: #fff;
+        padding: 15px;
+        text-align: left;
+        font-weight: 600;
+      }
+
+      td {
+        padding: 15px;
+        border-bottom: 1px solid #2a2a4a;
+        color: var(--text-muted);
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      /* Lists */
+      ul.checklist {
+        list-style: none;
+      }
+
+      ul.checklist li {
+        padding: 10px 0;
+        border-bottom: 1px dashed #2a2a4a;
+        display: flex;
+        align-items: center;
+      }
+
+      ul.checklist li::before {
+        content: '✓';
+        color: var(--success);
+        font-weight: bold;
+        margin-right: 15px;
+        background: rgba(46, 213, 115, 0.1);
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+      }
+
+      /* Flow Visual */
+      .flow-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--card-bg);
+        padding: 30px;
+        border-radius: 10px;
+        margin: 30px 0;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .flow-step {
+        text-align: center;
+        flex: 1;
+      }
+
+      .flow-icon {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        display: block;
+      }
+
+      .flow-arrow {
+        color: var(--accent-purple);
+        font-size: 1.5rem;
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        padding: 60px 20px;
+        background: #050510;
+        color: var(--text-muted);
+        border-top: 1px solid #1a1a3a;
+      }
+
+      .highlight {
+        color: var(--accent-cyan);
+      }
+      .gold {
+        color: var(--accent-gold);
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2.2rem;
+        }
+        .phase-header {
+          flex-direction: column;
+          text-align: center;
+        }
+        .phase-number {
+          margin-right: 0;
+          margin-bottom: 10px;
+          font-size: 3rem;
+        }
+        .flow-container {
+          flex-direction: column;
+        }
+        .flow-arrow {
+          transform: rotate(90deg);
+          margin: 10px 0;
+        }
+      }
+    </style>
+  </head>
+  <body style="">
+    <!-- HERO SECTION -->
+    <header class="hero">
+      <span class="badge">Material Exclusivo</span>
+      <h1>CURSO COMPLETO<br>IMPRESSÃO 3D EM RESINA</h1>
+      <p class="subtitle">Do zero à calibração profissional</p>
+      <div class="impact-quote">
+        "Imprimir qualquer um imprime. Dominar o processo é o que cria resultado profissional."
+      </div>
+    </header>
+
+    <!-- ÍNDICE -->
+    <nav id="home" class="toc">
+      <h2>📚 Trilha de Aprendizado</h2>
+      <div class="toc-grid">
+        <a href="#fase1" class="toc-item">01. Fundamentos da Tecnologia</a>
+        <a href="#fase2" class="toc-item">02. Preparação do Processo</a>
+        <a href="#fase3" class="toc-item">03. Parâmetros de Impressão</a>
+        <a href="#fase4" class="toc-item">04. Execução da Impressão</a>
+        <a href="#fase5" class="toc-item">05. Pós-Processamento</a>
+        <a href="#fase6" class="toc-item">06. Calibração Profissional</a>
+        <a href="#fase7" class="toc-item">07. Controle e Padronização</a>
+        <a href="#fase8" class="toc-item">08. Nível Avançado</a>
+        <a href="#fase9" class="toc-item">09. Projeto Final</a>
+      </div>
+    </nav>
+
+    <!-- FASE 1 -->
+      <a href="#home" style="text-decoration: none;">
+    <section id="fase1">
+      <div class="phase-header">
+        <span class="phase-number">01</span>
+        <div class="phase-title">
+          <h2>Fundamentos da Impressão em Resina</h2>
+          <span class="phase-desc">Entendendo a tecnologia antes de operar</span>
+        </div>
+      </div></a>
+
+      <h3>Como a Tecnologia Funciona</h3>
+      <p>
+        A impressão em resina (VAT Polymerization) utiliza luz UV para solidificar camadas líquidas de resina
+        fotossensível.
+      </p>
+
+      <div class="card-grid">
+        <div class="card">
+          <h4>LCD (mSLA)</h4>
+          <p>
+            Usa uma tela LCD para mascarar a luz UV. É a tecnologia mais comum e acessível (Ex: Elegoo Mars, Anycubic
+            Photon).
+          </p>
+        </div>
+        <div class="card">
+          <h4>DLP</h4>
+          <p>Usa um projetor digital. Mais durável que o LCD e oferece precisão extrema, mas geralmente mais caro.</p>
+        </div>
+        <div class="card">
+          <h4>SLA (Laser)</h4>
+          <p>
+            Usa um laser que desenha cada camada. Oferece superfície muito lisa, mas é mais lento para preencher áreas
+            grandes.
+          </p>
+        </div>
+      </div>
+
+      <h3>Tipos de Resina - Comparativo</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Uso Ideal</th>
+              <th>Resistência</th>
+              <th>Flexibilidade</th>
+              <th>Dificuldade</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="highlight">Padrão (Standard)</td>
+              <td>Miniaturas, Estátuas decorativas</td>
+              <td>Média (Quebradiça)</td>
+              <td>Baixa</td>
+              <td>🟢 Fácil</td>
+            </tr>
+            <tr>
+              <td class="highlight">ABS-Like</td>
+              <td>Peças funcionais, Encaixes</td>
+              <td>Alta</td>
+              <td>Média</td>
+              <td>🟡 Média</td>
+            </tr>
+            <tr>
+              <td class="highlight">Flexível</td>
+              <td>Vedações, Peças macias</td>
+              <td>Média</td>
+              <td>Muito Alta</td>
+              <td>🔴 Difícil</td>
+            </tr>
+            <tr>
+              <td class="highlight">Eco/Odor Reduzido</td>
+              <td>Ambientes internos (Home Office)</td>
+              <td>Média/Baixa</td>
+              <td>Baixa</td>
+              <td>🟢 Fácil</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="box danger">
+        <span class="box-title">⚠️ SEGURANÇA OBRIGATÓRIA (NÃO IGNORE)</span>
+        <p>A resina líquida é tóxica e irritante. Nunca opere sem:</p>
+        <ul class="checklist" style="margin-top: 10px">
+          <li><strong>Luvas Nitrílicas:</strong> O látex comum pode se dissolver com alguns químicos.</li>
+          <li><strong>Máscara com filtro de Carvão Ativado:</strong> Para vapores orgânicos.</li>
+          <li><strong>Óculos de Proteção:</strong> Respingos nos olhos podem causar danos permanentes.</li>
+          <li><strong>Ventilação:</strong> O ambiente deve ter circulação de ar constante.</li>
+        </ul>
+      </div>
+
+      <h3>Fluxo de Trabalho</h3>
+      <div class="flow-container">
+        <div class="flow-step">
+          <span class="flow-icon">📂</span>
+          <strong>Arquivo Digital</strong><br><small>STL / OBJ</small>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <span class="flow-icon">💻</span>
+          <strong>Fatiamento (Slicer)</strong><br><small>Geração do código</small>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <span class="flow-icon">🖨️</span>
+          <strong>Impressão</strong><br><small>Cura camada por camada</small>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <span class="flow-icon">🧼</span>
+          <strong>Lavagem</strong><br><small>Remoção de resina líquida</small>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <span class="flow-icon">☀️</span>
+          <strong>Cura Final</strong><br><small>Endurecimento UV</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- FASE 2 -->
+     <a href="#home" style="text-decoration: none;">
+    <section id="fase2">
+      <div class="phase-header">
+        <span class="phase-number">02</span>
+        <div class="phase-title">
+          <h2>Preparação do Processo</h2>
+          <span class="phase-desc">O segredo está no setup inicial</span>
+        </div>
+      </div></a>
+
+      <div class="box info">
+        <span class="box-title">💡 DICA PRO</span>
+        <p>
+          90% das falhas de impressão acontecem por nivelamento ruim ou suporte inadequado, não por defeito da máquina.
+        </p>
+      </div>
+
+      <h3>Checklist do Ambiente</h3>
+      <ul class="checklist">
+        <li>Superfície estável e nivelada (mesa não pode balançar).</li>
+        <li>Proteção na bancada (tapete de silicone ou papelão descartável).</li>
+        <li>Sem incidência direta de luz solar (cura a resina no tanque!).</li>
+        <li>Temperatura controlada (idealmente acima de 20°C).</li>
+      </ul>
+
+      <h3>Nivelamento da Mesa (Ponto Crítico)</h3>
+      <p>O nivelamento garante que a primeira camada (a mais importante) tenha a mesma espessura em toda a área.</p>
+      <div class="card" style="border-color: var(--accent-gold)">
+        <ol style="margin-left: 20px; color: var(--text-main)">
+          <li style="margin-bottom: 10px">Afrouxe os parafusos da plataforma de construção.</li>
+          <li style="margin-bottom: 10px">Coloque uma folha de papel A4 sobre a tela LCD.</li>
+          <li style="margin-bottom: 10px">Vá em "Tools" &gt; "Manual" &gt; "Home" (ou Z=0).</li>
+          <li style="margin-bottom: 10px">
+            Pressione a plataforma levemente contra o papel para garantir que está plana.
+          </li>
+          <li style="margin-bottom: 10px">Aperte os parafusos (em cruz) enquanto segura a plataforma firme.</li>
+          <li style="margin-bottom: 10px">Tente puxar o papel. Deve haver uma resistência uniforme.</li>
+          <li style="margin-bottom: 0">Defina o Z=0 no menu.</li>
+        </ol>
+      </div>
+
+      <h3>Softwares de Fatiamento (Slicers)</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Software</th>
+              <th>Vantagens</th>
+              <th>Desvantagens</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="highlight">Chitubox (Basic)</td>
+              <td>Padrão da indústria, simples, rápido.</td>
+              <td>Suportes automáticos às vezes falham.</td>
+            </tr>
+            <tr>
+              <td class="highlight">Lychee Slicer</td>
+              <td>Melhor detecção de ilhas, "Magic button", visual moderno.</td>
+              <td>Versão gratuita tem anúncios/limitações.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Posicionamento e Suportes</h3>
+      <div class="card-grid">
+        <div class="card">
+          <h4>📐 Inclinação (30° - 45°)</h4>
+          <p>
+            Nunca imprima superfícies planas paralelas à tela. A força de sucção (fep release) será enorme e pode
+            arrancar a peça. Incline para reduzir a área de cada camada.
+          </p>
+        </div>
+        <div class="card">
+          <h4>🏗️ Suportes</h4>
+          <p>
+            <strong>Automático:</strong> Bom ponto de partida.<br><strong>Manual:</strong> Obrigatório para reforçar a
+            base e sustentar ilhas isoladas que o automático perdeu.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FASE 3 -->
+     <a href="#home" style="text-decoration: none;">
+    <section id="fase3">
+      <div class="phase-header">
+        <span class="phase-number">03</span>
+        <div class="phase-title">
+          <h2>Parâmetros de Impressão</h2>
+          <span class="phase-desc">O coração da engenharia da impressão</span>
+        </div>
+      </div></a>
+
+      <h3>Exposição (Exposure Time)</h3>
+      <p>O tempo que a luz fica ligada para cada camada normal. É o parâmetro mais importante para calibrar.</p>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Nível</th>
+              <th>Efeito Visual</th>
+              <th>Consequência Estrutural</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Baixa (Subexposta)</td>
+              <td>Peça fina, detalhes suaves</td>
+              <td><span style="color: var(--danger)">Falha de suporte, peça se solta</span></td>
+            </tr>
+            <tr>
+              <td>Ideal</td>
+              <td>Detalhes nítidos, dimensões corretas</td>
+              <td><span style="color: var(--success)">Estrutura firme e precisa</span></td>
+            </tr>
+            <tr>
+              <td>Alta (Superexposta)</td>
+              <td>Detalhes "inchados", perda de texturas finas</td>
+              <td><span style="color: var(--warning)">Peça quebradiça, difícil remover suportes</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Outros Parâmetros Críticos</h3>
+      <div class="card-grid">
+        <div class="card">
+          <h4>Altura de Camada (Layer Height)</h4>
+          <ul style="list-style: none; margin-top: 10px">
+            <li><strong>0.05mm:</strong> Padrão da indústria. Bom balanço.</li>
+            <li><strong>0.03mm:</strong> Alta definição (miniaturas premium).</li>
+            <li><strong>0.10mm:</strong> Prototipagem rápida (perde detalhe vertical).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Bottom Layers (Camadas Base)</h4>
+          <p>
+            Geralmente <strong>4 a 8 camadas</strong>. Elas têm um tempo de exposição muito maior (20s a 40s) para
+            garantir que a peça grude na mesa de metal.
+          </p>
+        </div>
+        <div class="card">
+          <h4>Lift Speed / Retract Speed</h4>
+          <p>
+            Velocidade que a mesa sobe e desce. <br><strong>Lento (60mm/min):</strong> Mais seguro, menos falhas.<br><strong>Rápido (&gt;180mm/min):</strong>
+            Só para máquinas calibradas (Vroom settings).
+          </p>
+        </div>
+      </div>
+
+      <h3>🌡️ Fator Temperatura</h3>
+      <p>
+        A viscosidade da resina muda com a temperatura. Abaixo de 20°C, a resina fica espessa e requer
+        <strong>mais tempo de exposição</strong> (+0.5s ou +1s). O ideal é manter entre 25°C e 30°C.
+      </p>
+
+      <div class="box success">
+        <span class="box-title">📊 TABELA MASTER DE SUGESTÃO (Resina Cinza Padrão - Mono Screen)</span>
+        <table style="margin-top: 10px; background: transparent">
+          <tbody><tr>
+            <td><strong>Layer Height:</strong> 0.05mm</td>
+            <td><strong>Bottom Count:</strong> 6</td>
+          </tr>
+          <tr>
+            <td><strong>Normal Exposure:</strong> 2.0s - 3.0s</td>
+            <td><strong>Bottom Exposure:</strong> 25s - 35s</td>
+          </tr>
+          <tr>
+            <td><strong>Lift Speed:</strong> 60mm/min</td>
+            <td><strong>Retract Speed:</strong> 150mm/min</td>
+          </tr>
+        </tbody></table>
+        <small style="display: block; margin-top: 10px; color: #fff">*Valores iniciais. A calibração fina é obrigatória para cada máquina.</small>
+      </div>
+    </section>
+
+    <!-- FASE 4 -->
+     <a href="#home" style="text-decoration: none;">
+    <section id="fase4">
+      <div class="phase-header">
+        <span class="phase-number">04</span>
+        <div class="phase-title">
+          <h2>Execução da Impressão</h2>
+          <span class="phase-desc">Iniciando com controle</span>
+        </div>
+      </div></section></a>
+
+      <h3>Checklist Pré-Start</h3>
+      <div class="card">
+        <ul class="checklist">
+          <li>O tanque (VAT) está limpo e sem resíduos curados no fundo?</li>
+          <li>O filme FEP está tensionado e sem furos?</li>
+          <li>A resina foi agitada antes de colocar no tanque?</li>
+          <li>A mesa de impressão está travada e firme?</li>
+          <li>A tampa da impressora está fechada (bloqueio UV)?</li>
+          <li>O Pen Drive está firmemente conectado?</li>
+        </ul>
+      </div>
+
+      <div class="box warning">
+        <span class="box-title">👀 MONITORAMENTO AUDITIVO</span>
+        <p>
+          Nas primeiras camadas, você deve ouvir um som de "pop" ou "descolamento" suave cada vez que a mesa sobe. Isso
+          é o som da peça descolando do filme FEP. Se não ouvir nada nas primeiras 10 camadas, pause e verifique: a
+          impressão provavelmente falhou e grudou no fundo do tanque.
+        </p>
+      </div>
+
+      <h3>Tempo de Impressão</h3>
+      <p>
+        Na resina, o tempo é definido pela <strong>ALTURA</strong> da peça, não pela largura ou quantidade de peças.
+        Imprimir 1 miniatura ou 10 miniaturas (da mesma altura) leva exatamente o mesmo tempo.
+      </p>
+    </section>
+
+    <!-- FASE 5 -->
+     <a href="#home" style="text-decoration: none;">
+    <section id="fase5">
+      <div class="phase-header">
+        <span class="phase-number">05</span>
+        <div class="phase-title">
+          <h2>Pós-Processamento</h2>
+          <span class="phase-desc">Transformando a peça crua em produto final</span>
+        </div>
+      </div></a>
+
+      <p>
+        A peça sai da máquina "verde" (mole e pegajosa). O pós-processamento define a qualidade final da superfície.
+      </p>
+
+      <h3>1. Lavagem (Cleaning)</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Método</th>
+              <th>Detalhes</th>
+              <th>Eficiência</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="highlight">Lavagem Manual</td>
+              <td>
+                Dois potes com Álcool Isopropílico (99%).<br>Pote 1: Lavagem suja (tira o grosso).<br>Pote 2:
+                Lavagem limpa (acabamento).<br>Use pincel macio.
+              </td>
+              <td>Média</td>
+            </tr>
+            <tr>
+              <td class="highlight">Wash &amp; Cure Station</td>
+              <td>Agitação magnética automática.<br>Ciclo de 3 a 5 minutos.</td>
+              <td>Alta (e menos bagunça)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2. Remoção de Suportes</h3>
+      <div class="box info">
+        <span class="box-title">💡 O SEGREDO DOS MESTRES</span>
+        <p>
+          Remova os suportes <strong>DEPOIS da lavagem, mas ANTES da cura UV final</strong>. Nesse estágio, a resina
+          ainda está levemente macia. Use água morna para amolecer os pontos de contato e reduzir as marcas (pockmarks).
+        </p>
+      </div>
+
+      <h3>3. Cura UV (Curing)</h3>
+      <p>A peça precisa de luz UV adicional para atingir sua dureza final.</p>
+      <ul class="checklist">
+        <li>
+          <strong>Tempo:</strong> 2 a 5 minutos em estações profissionais. Até 15 minutos em câmaras caseiras/sol.
+        </li>
+        <li>
+          <strong>Excesso:</strong> Se curar demais, a peça fica amarelada (resinas claras) ou extremamente quebradiça.
+        </li>
+        <li>
+          <strong>Água:</strong> Curar a peça submersa em água (pote de vidro transparente) elimina o contato com
+          oxigênio e deixa a superfície menos pegajosa.
+        </li>
+      </ul>
+
+      <h3>4. Acabamento Final (Finishing)</h3>
+      <div class="card-grid">
+        <div class="card">
+          <h4>🧱 Lixamento Progressivo</h4>
+          <ul style="list-style: none; margin-top: 10px; color: var(--text-muted)">
+            <li>→ <strong>Lixas Grossas (180-320):</strong> Remover marcas de suporte e imperfeições grandes.</li>
+            <li style="margin-top: 8px">→ <strong>Lixas Médias (400-600):</strong> Nivelar a superfície.</li>
+            <li style="margin-top: 8px">→ <strong>Lixas Finas (800-1200):</strong> Preparar para o primer.</li>
+            <li style="margin-top: 8px">→ <strong>Ultrafinas (2000+):</strong> Polimento para efeito espelho.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>🎨 Sequência de Pintura</h4>
+          <ol style="margin-left: 20px; color: var(--text-muted); margin-top: 10px">
+            <li style="margin-bottom: 6px"><strong>Primer:</strong> Base que revela imperfeições e adere tinta.</li>
+            <li style="margin-bottom: 6px"><strong>Base Color:</strong> Cor principal em camadas finas.</li>
+            <li style="margin-bottom: 6px"><strong>Detalhes:</strong> Pintura à mão ou aerógrafo.</li>
+            <li style="margin-bottom: 6px"><strong>Verniz:</strong> Matte, Satin ou Gloss conforme o efeito desejado.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h4>✨ Resina de Acabamento (Coating)</h4>
+          <p>Aplicar uma camada fina de resina transparente não curada e curar com UV diretamente sobre a peça cria um acabamento ultra-liso e brilhante. Técnica usada em joias e props profissionais.</p>
+        </div>
+      </div>
+
+      <div class="box warning">
+        <span class="box-title">🗑️ DESCARTE CORRETO — OBRIGAÇÃO AMBIENTAL</span>
+        <ul class="checklist" style="margin-top: 10px">
+          <li><strong>NUNCA</strong> despeje álcool com resina ou resina líquida na pia ou no chão.</li>
+          <li>Coloque o álcool residual em um recipiente transparente e exponha ao sol por 24-48h para curar a resina.</li>
+          <li>Filtre o álcool. O resíduo sólido curado pode ir para o lixo comum.</li>
+          <li>O álcool filtrado pode ser reutilizado para limpeza (descarte de papelão e bancada).</li>
+          <li>Luvas usadas devem ser descartadas em saco fechado.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FASE 6 -->
+     <a href="#home" style="text-decoration: none;">
+    <section id="fase6">
+      <div class="phase-header">
+        <span class="phase-number">06</span>
+        <div class="phase-title">
+          <h2>Calibração Profissional</h2>
+          <span class="phase-desc">O diferencial deste curso — Domine esta fase e domine a impressão</span>
+        </div>
+      </div></a>
+
+      <div class="box success">
+        <span class="box-title">🎯 POR QUE CALIBRAÇÃO É TUDO?</span>
+        <p>
+          Calibrar não é "achar um número que funciona". É encontrar o ponto exato onde a precisão dimensional encontra a
+          estabilidade estrutural. Uma máquina bem calibrada imprime com previsibilidade: você sabe exatamente o que vai sair.
+          Uma máquina não calibrada é uma caixa de surpresas — e surpresas custam resina, tempo e dinheiro.
+        </p>
+      </div>
+
+      <h3>🧩 Entendendo os Três Pilares da Calibração</h3>
+      <div class="card-grid">
+        <div class="card" style="border-color: var(--accent-purple)">
+          <h4 style="color: var(--accent-purple)">1. Nivelamento Mecânico</h4>
+          <p>A plataforma precisa estar perfeitamente paralela à tela LCD. Se estiver torta, um lado das peças fica superexposto e o outro subexposto.</p>
+        </div>
+        <div class="card" style="border-color: var(--accent-cyan)">
+          <h4 style="color: var(--accent-cyan)">2. Calibração da Exposição</h4>
+          <p>Cada combinação de máquina + resina + temperatura exige um tempo de exposição único. Não existe valor universal.</p>
+        </div>
+        <div class="card" style="border-color: var(--accent-gold)">
+          <h4 style="color: var(--accent-gold)">3. Calibração Dimensional</h4>
+          <p>Verificar se as dimensões reais da peça correspondem ao modelo digital (importante em engenharia e odontologia).</p>
+        </div>
+      </div>
+
+      <h3>⚙️ Nivelamento e Estado do Filme FEP/nFEP</h3>
+      <p>O filme FEP (Fluorinated Ethylene Propylene) é a membrana transparente no fundo do tanque de resina. É um componente consumível e crítico para a qualidade das impressões.</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <h4>🔍 Sinais de Problema no FEP</h4>
+          <ul style="list-style: none; margin-top: 10px; color: var(--text-muted)">
+            <li>❌ Aparência leitosa/turva (FEP opaco por desgaste)</li>
+            <li style="margin-top: 6px">❌ Marcas circulares ou riscos profundos visíveis</li>
+            <li style="margin-top: 6px">❌ Furos ou micropontos (causa vazamento)</li>
+            <li style="margin-top: 6px">❌ Tensão irregular (bate no centro ao tocar)</li>
+            <li style="margin-top: 6px">❌ Resíduos curados colados ao filme</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>✅ FEP em Boas Condições</h4>
+          <ul style="list-style: none; margin-top: 10px; color: var(--text-muted)">
+            <li>✅ Completamente transparente e limpo</li>
+            <li style="margin-top: 6px">✅ Tensionado uniformemente (som de "pong" ao tocar com cuidado)</li>
+            <li style="margin-top: 6px">✅ Sem riscos ou marcas na área de impressão</li>
+            <li style="margin-top: 6px">✅ Parafusos do frame todos apertados no torque correto</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box warning">
+        <span class="box-title">⚠️ TROCA DO FEP — QUANDO E COMO</span>
+        <p>Troque o FEP a cada <strong>3 a 5 kg de resina</strong> impressa, ou se apresentar qualquer sinal visual de dano. Ao instalar o novo FEP, aperte os parafusos <strong>em X</strong> (nunca em sequência circular) para garantir tensão uniforme. Um FEP mal tensionado é tão problemático quanto um FEP furado.</p>
+      </div>
+
+      <h3>🧪 Ferramentas de Calibração (Testes)</h3>
+      <div class="card-grid">
+        <div class="card" style="border-left: 3px solid var(--accent-purple)">
+          <h4>📐 XP2 Validation Matrix</h4>
+          <p><strong>Tempo de impressão:</strong> ~10 minutos<br><strong>Foco primário:</strong> Encontrar o tempo de exposição ideal.</p>
+          <br>
+          <p><strong>Como usar:</strong></p>
+          <ol style="margin-left: 20px; color: var(--text-muted); margin-top: 8px">
+            <li style="margin-bottom: 6px">Imprima sem suportes, diretamente na plataforma.</li>
+            <li style="margin-bottom: 6px">Analise os <strong>pinos positivos</strong> (cilindros salientes) e <strong>furos negativos</strong> (cilindros ocos).</li>
+            <li style="margin-bottom: 6px">Idealmente, pinos e furos devem ter o <strong>mesmo diâmetro</strong>.</li>
+            <li style="margin-bottom: 6px">O <strong>símbolo de infinito</strong> no centro deve tocar os dois lados apenas nas extremidades.</li>
+            <li style="margin-bottom: 0">As rampas de espessura progressiva devem separar-se claramente.</li>
+          </ol>
+          <br>
+          <div style="background: rgba(108,99,255,0.1); border-radius: 6px; padding: 12px; margin-top: 5px">
+            <strong style="color: var(--accent-cyan)">Diagnóstico rápido:</strong><br>
+            <span style="color: var(--text-muted)">Pinos MAIORES que os furos = <span style="color: var(--warning)">Superexposto</span> → Reduzir tempo.<br>
+            Pinos MENORES que os furos = <span style="color: var(--danger)">Subexposto</span> → Aumentar tempo.</span>
+          </div>
+        </div>
+        <div class="card" style="border-left: 3px solid var(--accent-cyan)">
+          <h4>🏘️ AmeraLabs Town</h4>
+          <p><strong>Tempo de impressão:</strong> ~40-60 minutos<br><strong>Foco primário:</strong> Teste de estresse completo da configuração.</p>
+          <br>
+          <p><strong>O que ele testa:</strong></p>
+          <ul style="list-style: none; margin-top: 8px; color: var(--text-muted)">
+            <li>🔹 Pilares finos verticais (0.1mm a 0.5mm)</li>
+            <li style="margin-top: 6px">🔹 Pontes horizontais sem suporte (overhangs)</li>
+            <li style="margin-top: 6px">🔹 Furos de diâmetros variados (precisão dimensional)</li>
+            <li style="margin-top: 6px">🔹 Superfícies inclinadas (qualidade de camadas)</li>
+            <li style="margin-top: 6px">🔹 Texturas superficiais detalhadas</li>
+          </ul>
+          <br>
+          <p><strong>Use o AmeraLabs Town como validação final</strong>, depois que o XP2 já indicou um valor ideal de exposição.</p>
+        </div>
+      </div>
+
+      <h3>🔁 Método de Calibração — Ciclo Técnico Completo</h3>
+      <p>Este é o processo profissional. Siga cada etapa sem pular.</p>
+
+      <div style="display: flex; flex-direction: column; gap: 15px; margin: 20px 0">
+        <div class="card" style="border-left: 4px solid var(--accent-purple); display: flex; gap: 20px; align-items: flex-start">
+          <div style="font-size: 2rem; font-weight: 800; color: var(--accent-purple); min-width: 50px">01</div>
+          <div>
+            <h4 style="color: var(--accent-purple)">Definir Parâmetro Base</h4>
+            <p>Pesquise o valor recomendado pelo fabricante da resina para a sua máquina específica. Se não encontrar, use: <strong>2.5s para telas monocromáticas</strong> e <strong>8s para telas RGB antigas</strong>. Esse é seu ponto de partida — não seu destino.</p>
+          </div>
+        </div>
+        <div class="card" style="border-left: 4px solid var(--accent-cyan); display: flex; gap: 20px; align-items: flex-start">
+          <div style="font-size: 2rem; font-weight: 800; color: var(--accent-cyan); min-width: 50px">02</div>
+          <div>
+            <h4 style="color: var(--accent-cyan)">Imprimir o Teste XP2</h4>
+            <p>Configure os parâmetros no slicer com o valor base. Fatie e imprima o XP2 Matrix. <strong>Não mude nenhum outro parâmetro</strong> — altere apenas o tempo de exposição entre ciclos para ter resultados comparáveis.</p>
+          </div>
+        </div>
+        <div class="card" style="border-left: 4px solid var(--accent-gold); display: flex; gap: 20px; align-items: flex-start">
+          <div style="font-size: 2rem; font-weight: 800; color: var(--accent-gold); min-width: 50px">03</div>
+          <div>
+            <h4 style="color: var(--accent-gold)">Análise Crítica do Resultado</h4>
+            <p>Lave e cure o teste. Analise com boa iluminação. Consulte a tabela de diagnóstico visual abaixo para interpretar cada defeito. <strong>Fotografe todos os testes</strong> para comparação histórica.</p>
+          </div>
+        </div>
+        <div class="card" style="border-left: 4px solid var(--success); display: flex; gap: 20px; align-items: flex-start">
+          <div style="font-size: 2rem; font-weight: 800; color: var(--success); min-width: 50px">04</div>
+          <div>
+            <h4 style="color: var(--success)">Ajuste Fino do Parâmetro</h4>
+            <p>Ajuste o tempo em <strong>incrementos de ±0.2s</strong>. Nunca pule mais de 0.5s entre testes — você pode pular o ponto ideal. Se o resultado foi muito subexposto, pode pular 0.5s; se estava próximo, use 0.2s.</p>
+          </div>
+        </div>
+        <div class="card" style="border-left: 4px solid #fff; display: flex; gap: 20px; align-items: flex-start">
+          <div style="font-size: 2rem; font-weight: 800; color: #fff; min-width: 50px">05</div>
+          <div>
+            <h4 style="color: #fff">Validação e Registro</h4>
+            <p>Imprima o AmeraLabs Town com os parâmetros finais. Se passar, registre na planilha e <strong>salve o perfil no slicer</strong>. Essa configuração é agora seu "preset certificado" para essa resina.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3>🔍 Tabela de Diagnóstico Visual Completa</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Sintoma Observado</th>
+              <th>Causa Principal</th>
+              <th>Causa Secundária</th>
+              <th>Solução Recomendada</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color:var(--danger)">Peça não gruda na mesa</strong></td>
+              <td>Nivelamento incorreto</td>
+              <td>Bottom Exposure muito baixo</td>
+              <td>Renivelar a mesa. Aumentar Bottom Exposure (+5 a +10s).</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--danger)">Camadas se separando (Delaminação)</strong></td>
+              <td>Exposição normal baixa</td>
+              <td>Lift Speed muito alto</td>
+              <td>Aumentar exposição normal (+0.2s). Reduzir Lift Speed para 60mm/min.</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--danger)">Peça cola no FEP (pancake)</strong></td>
+              <td>Suportes insuficientes</td>
+              <td>FEP desgastado ou mal tensionado</td>
+              <td>Aumentar densidade/diâmetro de suportes. Verificar/trocar FEP.</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--warning)">Detalhes borrados / inchados</strong></td>
+              <td>Superexposição</td>
+              <td>Anti-aliasing desligado</td>
+              <td>Reduzir exposição (-0.2s). Ativar Anti-aliasing no slicer (nível 4 ou 8).</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--warning)">Marcas de camadas muito visíveis</strong></td>
+              <td>Layer height muito alto</td>
+              <td>Lift Speed muito rápido</td>
+              <td>Reduzir altura de camada para 0.05mm ou 0.03mm. Reduzir velocidade.</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--warning)">Suportes deixam crateras/marcas</strong></td>
+              <td>Ponta de suporte muito grossa</td>
+              <td>Suportes removidos após cura total</td>
+              <td>Reduzir diâmetro da ponta do suporte para 0.3-0.4mm. Remover antes de curar.</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--danger)">Peça deformada / "banana"</strong></td>
+              <td>Tensão interna / má orientação</td>
+              <td>Temperatura ambiente muito baixa</td>
+              <td>Reposicionar peça com mais inclinação. Aquecer ambiente ou resina levemente.</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--warning)">Superfície pegajosa após cura</strong></td>
+              <td>Lavagem insuficiente</td>
+              <td>Cura UV insuficiente</td>
+              <td>Lavar por mais tempo (até 5 min). Curar por mais tempo em câmara UV.</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--warning)">Peça quebradiça / frágil</strong></td>
+              <td>Superexposição crônica</td>
+              <td>Cura UV excessiva</td>
+              <td>Reduzir tempo de exposição. Não curar além do necessário.</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--danger)">Bolhas ou furos na superfície</strong></td>
+              <td>Resina não homogeneizada</td>
+              <td>Contamination no tanque</td>
+              <td>Agitar bem a resina por 2 min. Filtrar o tanque com filtro de malha fina.</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--warning)">Pilares finos não imprimem</strong></td>
+              <td>Subexposição</td>
+              <td>Anti-aliasing muito alto (&gt;8)</td>
+              <td>Aumentar exposição (+0.2s). Verificar configurações de Anti-aliasing.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>🌡️ Calibração por Tipo de Resina</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo de Resina</th>
+              <th>Exposição Base (Mono)</th>
+              <th>Lift Speed</th>
+              <th>Temperatura Ideal</th>
+              <th>Desafio Principal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="highlight">Padrão</td>
+              <td>2.0s – 2.8s</td>
+              <td>60 – 80 mm/min</td>
+              <td>25°C – 28°C</td>
+              <td>Calibrar sem superexpor</td>
+            </tr>
+            <tr>
+              <td class="highlight">ABS-like</td>
+              <td>2.5s – 3.5s</td>
+              <td>50 – 70 mm/min</td>
+              <td>27°C – 30°C</td>
+              <td>Maior viscosidade, mais sensível à temperatura</td>
+            </tr>
+            <tr>
+              <td class="highlight">Flexível (TPU-like)</td>
+              <td>3.0s – 5.0s</td>
+              <td>40 – 60 mm/min</td>
+              <td>28°C – 32°C</td>
+              <td>Precisa de mais exposição, FEP se desgasta mais rápido</td>
+            </tr>
+            <tr>
+              <td class="highlight">Alta Definição</td>
+              <td>1.8s – 2.5s</td>
+              <td>60 – 100 mm/min</td>
+              <td>25°C – 28°C</td>
+              <td>Muito sensível à superexposição</td>
+            </tr>
+            <tr>
+              <td class="highlight">Water-Washable</td>
+              <td>2.0s – 3.0s</td>
+              <td>60 – 80 mm/min</td>
+              <td>20°C – 28°C</td>
+              <td>Degradação mais rápida sem IPA; fumos diferentes</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="box info">
+        <span class="box-title">🌡️ COMPENSAÇÃO DE TEMPERATURA NA CALIBRAÇÃO</span>
+        <p>A temperatura afeta diretamente a viscosidade e a reatividade fotoquímica da resina.</p>
+        <ul class="checklist" style="margin-top: 10px">
+          <li><strong>Abaixo de 20°C:</strong> Adicionar +0.5s a +1.0s no tempo de exposição. Considere aquecer o tanque levemente.</li>
+          <li><strong>Entre 20°C e 25°C:</strong> Use o valor calibrado padrão.</li>
+          <li><strong>Entre 25°C e 30°C:</strong> Faixa ideal. Máxima fluidez e reatividade.</li>
+          <li><strong>Acima de 35°C:</strong> Risco de pré-cura da resina no tanque. Evite ou reduza a exposição em -0.2s.</li>
+        </ul>
+        <p style="margin-top: 10px"><strong>Prática profissional:</strong> Anote a temperatura no registro de cada teste. Com o tempo, você cria uma tabela de correção para cada resina.</p>
+      </div>
+
+      <div class="box danger">
+        <span class="box-title">❌ ERROS MAIS COMUNS NA CALIBRAÇÃO</span>
+        <ul class="checklist" style="margin-top: 10px">
+          <li>Mudar dois parâmetros ao mesmo tempo (impossível saber qual causou a mudança).</li>
+          <li>Não registrar os testes (você vai esquecer o que funcionou).</li>
+          <li>Usar valores de calibração de outra máquina sem testar na sua.</li>
+          <li>Calibrar sem temperatura estável (resultados inconsistentes).</li>
+          <li>Ignorar o nivelamento e tentar compensar com mais exposição.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FASE 7 -->
+     <a href="#home" style="text-decoration: none;">
+    <section id="fase7">
+      <div class="phase-header">
+        <span class="phase-number">07</span>
+        <div class="phase-title">
+          <h2>Controle e Padronização</h2>
+          <span class="phase-desc">Consistência gera escala. Escala gera lucro.</span>
+        </div>
+      </div></a>
+
+      <p>O operador amador calibra uma vez e espera que funcione sempre. O profissional cria sistemas que eliminam a variabilidade e garantem o mesmo resultado independentemente do dia, temperatura ou lote de resina.</p>
+
+      <h3>📋 Modelo de Planilha de Controle de Testes</h3>
+      <p>Não confie na memória. Registre cada teste para criar sua biblioteca pessoal de materiais calibrados. Use planilha física ou digital (Google Sheets / Excel).</p>
+
+      <div class="table-container">
+        <table style="font-size: 0.8rem">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Resina / Cor</th>
+              <th>Lote</th>
+              <th>Temp Amb.</th>
+              <th>Layer (mm)</th>
+              <th>Exp Normal (s)</th>
+              <th>Bottom Exp (s)</th>
+              <th>Lift Speed</th>
+              <th>Teste Usado</th>
+              <th>Resultado</th>
+              <th>Observações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>10/03</td>
+              <td>Anycubic Standard Cinza</td>
+              <td>A241</td>
+              <td>22°C</td>
+              <td>0.05mm</td>
+              <td>2.2s</td>
+              <td>30s</td>
+              <td>60mm/min</td>
+              <td>XP2</td>
+              <td>❌ Subexposto</td>
+              <td>Pinos menores que furos</td>
+            </tr>
+            <tr>
+              <td>10/03</td>
+              <td>Anycubic Standard Cinza</td>
+              <td>A241</td>
+              <td>22°C</td>
+              <td>0.05mm</td>
+              <td>2.4s</td>
+              <td>30s</td>
+              <td>60mm/min</td>
+              <td>XP2</td>
+              <td>✅ Perfeito</td>
+              <td>Pinos = furos. Infinito correto.</td>
+            </tr>
+            <tr>
+              <td>11/03</td>
+              <td>Anycubic Standard Cinza</td>
+              <td>A241</td>
+              <td>22°C</td>
+              <td>0.05mm</td>
+              <td>2.4s</td>
+              <td>30s</td>
+              <td>60mm/min</td>
+              <td>AmeraLabs</td>
+              <td>✅ Aprovado</td>
+              <td>Pilares ≥0.3mm. PERFIL CRIADO.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>🏷️ Sistema de Nomenclatura de Perfis</h3>
+      <p>Ao salvar perfis no slicer, use um padrão consistente para localizar rapidamente.</p>
+      <div class="box info">
+        <span class="box-title">📁 PADRÃO DE NOMENCLATURA DE PERFIL</span>
+        <p style="font-family: monospace; font-size: 1.1rem; color: var(--accent-cyan); margin: 10px 0">
+          [Marca]_[Tipo]_[Cor]_[LayerHeight]_[ExpNormal]_[Data/Versão]
+        </p>
+        <p><strong>Exemplos práticos:</strong></p>
+        <ul style="list-style: none; margin-top: 10px">
+          <li style="margin-bottom: 8px">✅ <code style="background: rgba(0,212,255,0.1); padding: 4px 8px; border-radius: 4px">Anycubic_STD_Cinza_0.05mm_2.4s_v1</code></li>
+          <li style="margin-bottom: 8px">✅ <code style="background: rgba(0,212,255,0.1); padding: 4px 8px; border-radius: 4px">Elegoo_ABSlike_Preto_0.05mm_2.7s_v2</code></li>
+          <li style="margin-bottom: 8px">✅ <code style="background: rgba(0,212,255,0.1); padding: 4px 8px; border-radius: 4px">Phrozen_HD_Branco_0.03mm_1.8s_v1</code></li>
+        </ul>
+      </div>
+
+      <h3>🔄 Consistência Entre Lotes de Resina</h3>
+      <div class="box warning">
+        <span class="box-title">⚠️ MUDANÇA DE LOTE — CUIDADO IMPORTANTE</span>
+        <p>Mesmo comprando a <strong>mesma resina, da mesma marca e cor</strong>, lotes diferentes podem ter formulações ligeiramente diferentes. Isso pode alterar o tempo de exposição ideal em ±0.2s a ±0.5s.</p>
+        <p style="margin-top: 10px"><strong>Protocolo recomendado ao abrir novo lote:</strong> Imprima o XP2 Matrix com o perfil salvo. Se passar, continue. Se falhar, faça um ajuste fino e atualize o perfil (ex: v2).</p>
+      </div>
+
+      <h3>📈 KPIs de Qualidade para Acompanhamento</h3>
+      <div class="card-grid">
+        <div class="card" style="text-align: center">
+          <div style="font-size: 2.5rem; color: var(--accent-purple)">📊</div>
+          <h4>Taxa de Sucesso</h4>
+          <p>Meta: <strong style="color: var(--success)">&gt;90%</strong> de impressões concluídas sem falha.</p>
+        </div>
+        <div class="card" style="text-align: center">
+          <div style="font-size: 2.5rem; color: var(--accent-cyan)">💸</div>
+          <h4>Custo por Falha</h4>
+          <p>Resina + tempo + energia perdidos. Rastrear motiva a calibrar corretamente.</p>
+        </div>
+        <div class="card" style="text-align: center">
+          <div style="font-size: 2.5rem; color: var(--accent-gold)">⏱️</div>
+          <h4>Perfis Validados</h4>
+          <p>Número de resinas com perfil certificado. Meta: ter ao menos 3 perfis prontos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FASE 8 -->
+     <a href="#home" style="text-decoration: none;">
+    <section id="fase8">
+      <div class="phase-header">
+        <span class="phase-number">08</span>
+        <div class="phase-title">
+          <h2>Nível Avançado</h2>
+          <span class="phase-desc">Onde o conhecimento técnico vira resultado profissional</span>
+        </div>
+      </div></a>
+
+      <div class="box info">
+        <span class="box-title">🧠 TOMADA DE DECISÃO TÉCNICA INDEPENDENTE</span>
+        <p>O operador avançado não precisa de tutorial para cada novo problema. Ele possui um modelo mental claro: entende <em>por que</em> cada parâmetro existe, o que acontece quando está alto demais ou baixo demais, e sabe exatamente qual variável ajustar. É esse conhecimento que separa quem imprime de quem <strong>domina</strong> a impressão.</p>
+      </div>
+
+      <h3>🏭 Produção em Escala</h3>
+      <div class="card-grid">
+        <div class="card">
+          <h4>📦 Maximizando o Volume da Mesa</h4>
+          <p>Replique as peças para preencher toda a plataforma. Em resina, imprimir 1 ou 20 peças da mesma altura leva <strong>o mesmo tempo</strong>. Ter perfis confiáveis é o que torna isso seguro — uma falha pode comprometer o lote inteiro.</p>
+        </div>
+        <div class="card">
+          <h4>🔁 Processo Repetível</h4>
+          <p>Com perfis certificados, o operador segue um script: carrega perfil → adiciona resina → imprime → lava → cura. Sem improvisação, sem variação. <strong>A consistência é o produto.</strong></p>
+        </div>
+        <div class="card">
+          <h4>💰 Redução de Custo por Peça</h4>
+          <p>Controlar falhas e maximizar a mesa reduz o custo por unidade drasticamente. Rastreie: gramas de resina usada ÷ número de peças = custo de material por peça.</p>
+        </div>
+      </div>
+
+      <h3>🎯 Aplicações Profissionais por Nicho</h3>
+      <div class="card-grid">
+        <div class="card" style="border-top: 3px solid var(--accent-purple)">
+          <h4>🦷 Odontologia</h4>
+          <p>Uso de resinas <strong>biocompatíveis Classe II/III</strong>. Precisão exigida: &lt;50 microns. Exige calibração dimensional rigorosa com paquímetro. Cura em câmara controlada com temperatura específica.</p>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--accent-gold)">
+          <h4>💍 Joalheria</h4>
+          <p>Resinas <strong>Castable (fundição)</strong> que evaporam completamente ao queimar, sem resíduo de cinzas. O protótipo em resina vira o molde para fundição em metal precioso.</p>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--accent-cyan)">
+          <h4>🎮 Miniaturas e Action Figures</h4>
+          <p>Foco em ocultar furos de drenagem, eliminar marcas de suporte, criar encaixes (keys) para peças grandes divididas. Acabamento com primer e pintura acrílic.</p>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--success)">
+          <h4>⚙️ Engenharia / Prototipagem</h4>
+          <p>Uso de resinas <strong>ABS-like de alta resistência</strong>. Calibração dimensional obrigatória. Impressão de encaixes, roscas e peças funcionais que precisam de tolerâncias precisas.</p>
+        </div>
+      </div>
+
+      <div class="box success">
+        <span class="box-title">💡 DICA PRO — A MENTALIDADE DO ESPECIALISTA</span>
+        <p>Um especialista em impressão 3D em resina tem três ativos que valem mais do que qualquer equipamento: uma <strong>biblioteca de perfis testados</strong>, um <strong>histórico de testes documentados</strong>, e um <strong>processo de diagnóstico mental rápido</strong>. Construa esses três e você nunca mais vai depender de grupos de Facebook para resolver problemas.</p>
+      </div>
+    </section>
+
+    <!-- FASE 9 -->
+     <a href="#home" style="text-decoration: none;">
+    <section id="fase9">
+      <div class="phase-header">
+        <span class="phase-number">09</span>
+        <div class="phase-title">
+          <h2>Projeto Final</h2>
+          <span class="phase-desc">Certificação Prática — O ciclo completo</span>
+        </div>
+      </div></a>
+
+      <p>O projeto final não é apenas uma impressão. É a demonstração de que você internalizou o método, não apenas memorizou configurações. Você deve ser capaz de calibrar qualquer resina nova do zero e obter resultado profissional.</p>
+
+      <div class="box success">
+        <span class="box-title">🏆 DESAFIO DE CONCLUSÃO — CICLO COMPLETO</span>
+        <p>Para considerar este curso concluído, você deve executar e documentar o ciclo completo a seguir:</p>
+        <ol style="margin-left: 20px; margin-top: 15px">
+          <li style="margin-bottom: 12px"><strong>Escolher uma resina não calibrada anteriormente.</strong> Pode ser uma resina nova ou uma marca que você nunca usou.</li>
+          <li style="margin-bottom: 12px"><strong>Executar o ciclo completo de calibração</strong> (XP2 → ajuste fino → AmeraLabs Town) até obter resultado aprovado.</li>
+          <li style="margin-bottom: 12px"><strong>Imprimir uma peça de complexidade média a alta</strong> (ex: miniatura com textura facial, engrenagem funcional, protótipo com encaixes).</li>
+          <li style="margin-bottom: 12px"><strong>Realizar o pós-processamento completo:</strong> lavagem correta + remoção de suportes + cura UV + acabamento (ao menos lixamento e primer).</li>
+          <li style="margin-bottom: 12px"><strong>Documentar todos os parâmetros finais</strong> na planilha de controle.</li>
+          <li style="margin-bottom: 0"><strong>Criar e salvar o perfil no slicer</strong> com a nomenclatura padrão definida neste curso.</li>
+        </ol>
+      </div>
+
+      <h3>📝 Rubrica de Avaliação da Peça Final</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Critério de Avaliação</th>
+              <th>Insatisfatório</th>
+              <th>Satisfatório</th>
+              <th>Excelente</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Qualidade de Superfície</strong></td>
+              <td>Marcas de camadas muito visíveis</td>
+              <td>Superfície uniforme, marcas leves</td>
+              <td>Superfície lisa, sem marcas visíveis</td>
+            </tr>
+            <tr>
+              <td><strong>Detalhamento</strong></td>
+              <td>Detalhes finos perdidos ou borrados</td>
+              <td>Detalhes principais preservados</td>
+              <td>Todos os detalhes nítidos e precisos</td>
+            </tr>
+            <tr>
+              <td><strong>Integridade Estrutural</strong></td>
+              <td>Fraturas ou deformações</td>
+              <td>Estrutura intacta com pequenas imperfeições</td>
+              <td>Estrutura perfeita, sem deformações</td>
+            </tr>
+            <tr>
+              <td><strong>Pós-Processamento</strong></td>
+              <td>Resíduos, peça pegajosa ou excessivamente curada</td>
+              <td>Limpa e curada adequadamente</td>
+              <td>Acabamento profissional com primer/pintura</td>
+            </tr>
+            <tr>
+              <td><strong>Documentação</strong></td>
+              <td>Sem registro</td>
+              <td>Parâmetros principais anotados</td>
+              <td>Planilha completa + perfil salvo no slicer</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h4>✅ Checklist Final de Autoavaliação</h4>
+        <ul class="checklist">
+          <li>A peça tem superfícies lisas onde deveria ter?</li>
+          <li>Os detalhes finos (rosto, texturas, furos) estão visíveis e nítidos?</li>
+          <li>Não há deformações, ondulações ou delaminação?</li>
+          <li>A peça está totalmente seca e não pegajosa ao toque?</li>
+          <li>As marcas de suporte foram minimizadas ou tratadas?</li>
+          <li>Os parâmetros foram registrados na planilha?</li>
+          <li>O perfil foi salvo no slicer com a nomenclatura correta?</li>
+          <li>Você consegue explicar por que cada parâmetro foi escolhido?</li>
+        </ul>
+      </div>
+        <a href="../CursoResina/pg9.html" style="text-decoration: none;">
+      <div style="background: linear-gradient(135deg, #1a1a3a, #0d0d2b); border: 2px solid var(--accent-gold); border-radius: 12px; padding: 40px; text-align: center; margin-top: 40px">
+        <div style="font-size: 3rem; margin-bottom: 20px">🎓</div>
+        <p style="font-size: 1.4rem; font-style: italic; color: var(--accent-gold); line-height: 1.6; max-width: 600px; margin: 0 auto">
+          “Imprimir qualquer um imprime.<br>Dominar o processo é o que cria resultado profissional.”
+        </p>
+        <p style="margin-top: 20px; color: var(--text-muted); font-size: 0.95rem">Você completou a trilha. Agora você tem o conhecimento. O resto é prática.</p>
+      </div>
+      </a>
+    </section>
+
+    <footer>
+      <p>Curso de Impressão 3D em Resina • <span class="gold">Dominando a Tecnologia</span></p>
+      <p style="font-size: 0.8rem; margin-top: 10px; opacity: 0.6">Todos os direitos reservados.</p>
+    </footer>
+  
+
+</body></html>

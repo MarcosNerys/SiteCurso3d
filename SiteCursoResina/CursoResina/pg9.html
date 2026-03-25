@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Impressão 3D na Odontologia</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../css/style.css
+">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Roboto:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #f0f0f0;
+        }
+        /* .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        } */
+        /* Design Elements */
+        .top-bar {
+            height: 12px;
+            width: 100%;
+            background-color: #3b82f6; /* Blue-500 */
+        }
+        .header {
+            padding: 40px 80px 10px 80px;
+            margin-bottom: 20px;
+        }
+        .title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 48px;
+            color: #1e3a8a; /* Blue-900 */
+            letter-spacing: -1px;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 300;
+            font-size: 24px;
+            color: #64748b; /* Slate-500 */
+            margin-top: 0;
+        }
+        
+        .main-content {
+            display: flex;
+            flex: 1;
+            padding: 0 80px 50px 80px;
+            gap: 50px;
+        }
+        
+        .left-panel {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .definition-box {
+            background-color: #eff6ff; /* Blue-50 */
+            border-left: 6px solid #3b82f6;
+            padding: 25px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 30px;
+        }
+        
+        .definition-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            color: #1e3a8a;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .definition-text {
+            font-family: 'Roboto', sans-serif;
+            font-size: 22px;
+            line-height: 1.4;
+            color: #334155; /* Slate-700 */
+        }
+
+        .highlight {
+            color: #2563eb; /* Blue-600 */
+            font-weight: 600;
+        }
+
+        .app-list-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 22px;
+            color: #1e293b;
+            font-weight: 700;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .bullet-point {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 18px;
+            color: #475569;
+        }
+        
+        .bullet-icon {
+            color: #10b981; /* Emerald-500 */
+            margin-right: 12px;
+            font-size: 18px;
+        }
+
+        .right-panel {
+            flex: 2.5;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .printer-image-container {
+            width: 100%;
+            height: 220px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .printer-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .factors-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            color: #1e3a8a;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .factors-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .factor-card {
+            display: flex;
+            align-items: center;
+            background-color: #f8fafc; /* Slate-50 */
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 15px;
+            transition: transform 0.2s;
+        }
+        
+        .factor-icon-wrapper {
+            width: 45px;
+            height: 45px;
+            background-color: #3b82f6;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .factor-icon-wrapper i {
+            color: white;
+            font-size: 20px;
+        }
+
+        .factor-content h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            color: #1e293b;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        /* Decorative circle */
+        .bg-circle {
+            position: absolute;
+            bottom: -150px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background-color: rgba(59, 130, 246, 0.04);
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<div class="top-bar"></div>
+<div class="header">
+<h1 class="title">Impressão 3D na Odontologia</h1>
+<p class="subtitle">Manufatura Aditiva e a Química da Fotopolimerização</p>
+</div>
+    <a href="../index.html">
+<div class="main-content">
+<div class="left-panel">
+<div class="definition-box">
+<span class="definition-title">Fotopolimerização</span>
+<p class="definition-text">
+                        Princípio onde a luz (UV/Violeta) converte resina líquida (<span class="highlight">monômeros</span>) em estrutura sólida (<span class="highlight">polímeros</span>).
+                        <br/><span style="font-size: 18px; color: #64748b; margin-top: 8px; display: block;">Comprimento de onda típico: 365–405 nm</span>
+</p>
+</div></a>
+<a href="../AppFluxoImpressao/pg8.html"><div>
+<h3 class="app-list-title">Principais Aplicações</h3>
+<div class="bullet-point">
+<i class="fas fa-layer-group bullet-icon"></i>
+<p>Modelos de estudo e trabalho</p>
+</div>
+<div class="bullet-point">
+<i class="fas fa-crosshairs bullet-icon"></i>
+<p>Guias cirúrgicos para implantes</p>
+</div>
+<div class="bullet-point">
+<i class="fas fa-tooth bullet-icon"></i>
+<p>Dentes provisórios e definitivos</p>
+</div>
+<div class="bullet-point">
+<i class="fas fa-mask bullet-icon"></i>
+<p>Placas miorrelaxantes e alinhadores</p>
+</div>
+</div></a>
+</div>
+<div class="right-panel" style="z-index: 10;">
+<div class="printer-image-container">
+<img alt="Impressora 3D Odontológica em laboratório" class="printer-image" src="https://page.gensparksite.com/slides_images/d20451232022476f7e64a55ec88a46fd.webp"/>
+</div>
+<div>
+<h3 class="factors-title">Fatores de Fluxo</h3>
+<div class="factors-grid">
+<!-- Factor 1 -->
+    <a href="../Final/pratica.html">
+<div class="factor-card">
+<div class="factor-icon-wrapper">
+<i class="fas fa-sliders-h"></i>
+</div>
+<div class="factor-content">
+<h3>Prática</h3>
+</div>
+</div></a>
+<!-- Factor 2 -->
+<a href="../AppFluxoImpressao/pg6.html">
+    <div class="factor-card">
+<div class="factor-icon-wrapper">
+<i class="fas fa-microchip"></i>
+</div>
+<div class="factor-content">
+<h3>Equipamento (SLA/DLP/LCD)</h3>
+</div>
+</div></a>
+<!-- Factor 3 -->
+    <a href="../resinas/tipo.html">
+<div class="factor-card">
+<div class="factor-icon-wrapper">
+<i class="fas fa-flask"></i>
+</div>
+<div class="factor-content">
+<h3>Resinas</h3>
+</div>
+</div>
+    </a>
+<!-- Factor 4 -->
+    <a href="../software/mesh.html">
+<div class="factor-card">
+<div class="factor-icon-wrapper">
+<i class="fas fa-soap"></i>
+</div>
+<div class="factor-content">
+<h3>Tipos de Software</h3>
+</div>
+</div></a>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-circle"></div>
+</div>
+</body>
+</html>

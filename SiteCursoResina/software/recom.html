@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+    body{margin:0;background:#ffffff;}
+    .slide{
+      width:100vw;
+      height:100vh;
+      display:flex;
+      font-family:"Source Sans 3","Open Sans",Arial,sans-serif;
+      color:#0f172a;background:#ffffff;
+    }
+    .title-font{font-family:"Montserrat",Arial,sans-serif;}
+  </style>
+</head>
+<body>
+<div class="slide">
+<!-- Left visual rail -->
+<div class="h-full" style="width:88px;background:#0b2a5b;"></div>
+<!-- Main -->
+<div class="flex-1 h-full flex">
+<!-- Content -->
+<div class="flex-1 h-full px-14 py-12 flex flex-col" style="background:#ffffff;">
+<!-- Header -->
+<div class="flex items-start justify-between">
+<div class="flex items-center space-x-3">
+    <!-- button voltar -->
+     <a href="../software/comp.html">
+<div class="flex items-center justify-center rounded-lg" style="width:44px;height:44px;background:#e9f7f1;border:1px solid #bfe8d4;">
+<i class="fa-solid fa-route" style="color:#0f9d74;font-size:20px;"></i>
+</div></a>
+<div class="flex flex-col">
+<p class="text-sm tracking-wide" style="color:#334155;">Conclusão • Recomendações por indicação</p>
+<p class="text-xs" style="color:#64748b;">Escolha a ferramenta certa para reduzir retrabalho e aumentar repetibilidade</p>
+</div>
+</div>
+<div class="flex items-center space-x-2">
+<div class="rounded-full" style="width:10px;height:10px;background:#0f9d74;"></div>
+<p class="text-sm" style="color:#334155;">Decisão prática</p>
+</div>
+</div>
+<!-- Title -->
+<div class="mt-7">
+<p class="title-font text-4xl" style="font-weight:800;color:#0b2a5b;">Recomendações por caso de uso</p>
+<p class="mt-2 text-lg" style="color:#334155;max-width:1060px;">
+          Use o <span style="font-weight:800;color:#0f172a;">mesh editor</span> para “higienizar” STL,
+          o <span style="font-weight:800;color:#0f172a;">CAD odontológico</span> para decisões clínicas (margens/oclusão) e o
+          <span style="font-weight:800;color:#0f172a;">slicer</span> para manufatura (orientação/suportes/pós-processo).
+        </p>
+</div>
+<!-- Main grid -->
+<div class="mt-6 flex-1 grid grid-cols-12 gap-8">
+<!-- Left: Recommendations cards -->
+<div class="col-span-8 grid grid-cols-2 gap-6">
+<!-- Card 1 -->
+<div class="rounded-2xl p-6" style="background:#ffffff;border:1px solid #e2e8f0;">
+<div class="flex items-start justify-between">
+<div class="flex items-center space-x-3">
+<div class="flex items-center justify-center rounded-lg" style="width:44px;height:44px;background:#f1f5f9;border:1px solid #e2e8f0;">
+<i class="fa-solid fa-broom" style="color:#0b2a5b;font-size:18px;"></i>
+</div>
+<div>
+<p class="text-base" style="font-weight:800;color:#0f172a;">Limpeza rápida de STL</p>
+<p class="text-xs" style="color:#64748b;">artefatos, furos, recortes simples</p>
+</div>
+</div>
+<div class="rounded-full px-3 py-1" style="background:#f8fafc;border:1px solid #e2e8f0;">
+<p class="text-xs" style="color:#0b2a5b;font-weight:800;">MESH</p>
+</div>
+</div>
+<div class="mt-4 space-y-2">
+<div class="flex items-start space-x-3">
+<i class="fa-solid fa-circle-check" style="color:#0f9d74;font-size:16px;margin-top:2px;"></i>
+<p class="text-sm" style="color:#334155;"><span style="font-weight:900;color:#0f172a;">Ferramenta:</span> Meshmixer</p>
+</div>
+<div class="flex items-start space-x-3">
+<i class="fa-solid fa-circle-check" style="color:#0f9d74;font-size:16px;margin-top:2px;"></i>
+<p class="text-sm" style="color:#334155;">Objetivo: STL <span style="font-weight:900;color:#0f172a;">watertight</span> e sem ruído</p>
+</div>
+<div class="flex items-start space-x-3">
+<i class="fa-solid fa-triangle-exclamation" style="color:#f59e0b;font-size:16px;margin-top:2px;"></i>
+<p class="text-sm" style="color:#334155;">Valide <span style="font-weight:900;color:#0f172a;">escala (mm)</span> antes de exportar</p>
+</div>
+</div>
+<div class="mt-4 rounded-xl px-4 py-3" style="background:#082247;border:1px solid rgba(255,255,255,0.12);">
+<p class="text-xs" style="color:#cbd5e1;"><span style="font-weight:900;color:#ffffff;">Quando usar:</span> pré-CAD / pré-slicing, correções pontuais em arquivos de scanner.</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="rounded-2xl p-6" style="background:#ffffff;border:1px solid #e2e8f0;">
+<div class="flex items-start justify-between">
+<div class="flex items-center space-x-3">
+<div class="flex items-center justify-center rounded-lg" style="width:44px;height:44px;background:#f1f5f9;border:1px solid #e2e8f0;">
+<i class="fa-solid fa-cubes" style="color:#0b2a5b;font-size:18px;"></i>
+</div>
+<div>
+<p class="text-base" style="font-weight:800;color:#0f172a;">Modelos com base padronizada</p>
+<p class="text-xs" style="color:#64748b;">produção rápida e consistente</p>
+</div>
+</div>
+<div class="rounded-full px-3 py-1" style="background:#e9f7f1;border:1px solid #bfe8d4;">
+<p class="text-xs" style="color:#0f9d74;font-weight:800;">MODELOS</p>
+</div>
+</div>
+<div class="mt-4 space-y-2">
+<div class="flex items-start space-x-3">
+<i class="fa-solid fa-circle-check" style="color:#0f9d74;font-size:16px;margin-top:2px;"></i>
+<p class="text-sm" style="color:#334155;"><span style="font-weight:900;color:#0f172a;">CAD:</span> exocad Model Creator</p>
+</div>
+<div class="flex items-start space-x-3">
+<i class="fa-solid fa-circle-check" style="color:#0f9d74;font-size:16px;margin-top:2px;"></i>
+<p class="text-sm" style="color:#334155;"><span style="font-weight:900;color:#0f172a;">CAD:</span> 3Shape Model Builder</p>
+</div>
+<div class="flex items-start space-x-3">
+<i class="fa-solid fa-circle-check" style="color:#0f9d74;font-size:16px;margin-top:2px;"></i>
+<p class="text-sm" style="color:#334155;">Benefício: menos “ajustes” no slicer e <span style="font-weight:900;color:#0f172a;">melhor throughput</span></p>
+</div>
+</div>
+<div class="mt-4 rounded-xl px-4 py-3" style="background:#f8fafc;border:1px solid #e2e8f0;">
+<p class="text-xs" style="color:#64748b;"><span style="font-weight:900;color:#0f172a;">Dica:</span> padronize base/identificação do caso para reduzir variação entre operadores.</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="rounded-2xl p-6" style="background:#ffffff;border:1px solid #e2e8f0;">
+<div class="flex items-start justify-between">
+<div class="flex items-center space-x-3">
+<div class="flex items-center justify-center rounded-lg" style="width:44px;height:44px;background:#f1f5f9;border:1px solid #e2e8f0;">
+<i class="fa-solid fa-tooth" style="color:#0b2a5b;font-size:18px;"></i>
+</div>
+<div>
+<p class="text-base" style="font-weight:800;color:#0f172a;">Prótese fixa (margens/contatos)</p>
+<p class="text-xs" style="color:#64748b;">precisão parametrizada</p>
+</div>
+</div>
+<div class="rounded-full px-3 py-1" style="background:#eef2ff;border:1px solid #c7d2fe;">
+<p class="text-xs" style="color:#3730a3;font-weight:800;">CAD</p>
+</div>
+</div>
+<div class="mt-4 space-y-2">
+<div class="flex items-start space-x-3">
+<i class="fa-solid fa-circle-check" style="color:#0f9d74;font-size:16px;margin-top:2px;"></i>
+<p class="text-sm" style="color:#334155;"><span style="font-weight:900;color:#0f172a;">Softwares:</span> exocad / 3Shape</p>
+</div>
+<div class="flex items-start space-x-3">
+<i class="fa-solid fa-circle-check" style="color:#0f9d74;font-size:16px;margin-top:2px;"></i>
+<p class="text-sm" style="color:#334155;">Controle de <span style="font-weight:900;color:#0f172a;">gap interno</span> e espessuras mínimas</p>
+</div>
+<div class="flex items-start space-x-3">
+<i class="fa-solid fa-circle-check" style="color:#0f9d74;font-size:16px;margin-top:2px;"></i>
+<p class="text-sm" style="color:#334155;">Oclusão: usar <span style="font-weight:900;color:#0f172a;">articulador virtual</span> quando aplicável</p>
+</div>
+</div>
+<div class="mt-4 rounded-xl px-4 py-3" style="background:#082247;border:1px solid rgba(255,255,255,0.12);">
+<p class="text-xs" style="color:#cbd5e1;"><span style="font-weight:900;color:#ffffff;">Meta clínica:</span> reduzir ajuste em boca e padronizar resultados entre casos.</p>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="rounded-2xl p-6" style="background:#ffffff;border:1px solid #e2e8f0;">
+<div class="flex items-start justify-between">
+<div class="flex items-center space-x-3">
+<div class="flex items-center justify-center rounded-lg" style="width:44px;height:44px;background:#fff7ed;border:1px solid #fed7aa;">
+<i class="fa-solid fa-location-crosshairs" style="color:#c2410c;font-size:18px;"></i>
+</div>
+<div>
+<p class="text-base" style="font-weight:800;color:#0f172a;">Guias cirúrgicos e placas/splints</p>
+<p class="text-xs" style="color:#64748b;">superfícies internas críticas</p>
+</div>
+</div>
+<div class="rounded-full px-3 py-1" style="background:#fff7ed;border:1px solid #fed7aa;">
+<p class="text-xs" style="color:#c2410c;font-weight:800;">CRÍTICO</p>
+</div>
+</div>
+<div class="mt-4 space-y-3">
+<div class="rounded-xl p-4" style="background:#f8fafc;border:1px solid #e2e8f0;">
+<div class="flex items-start space-x-3">
+<i class="fa-solid fa-sitemap" style="color:#0b2a5b;font-size:16px;margin-top:2px;"></i>
+<div>
+<p class="text-sm" style="color:#0f172a;font-weight:900;">Guias cirúrgicos</p>
+<p class="text-xs mt-1" style="color:#64748b;">CAD de guia + slicer (PreForm / CHITUBOX). Evitar suportes no <span style="font-weight:900;color:#0f172a;">intaglio</span> e em paredes de furos; pós-cura/esterilização conforme fabricante.</p>
+</div>
+</div>
+</div>
+<div class="rounded-xl p-4" style="background:#f8fafc;border:1px solid #e2e8f0;">
+<div class="flex items-start space-x-3">
+<i class="fa-solid fa-mouthguard" style="color:#0f9d74;font-size:16px;margin-top:2px;"></i>
+<div>
+<p class="text-sm" style="color:#0f172a;font-weight:900;">Placas / splints</p>
+<p class="text-xs mt-1" style="color:#64748b;">Módulo dedicado (CAD) + no slicer: <span style="font-weight:900;color:#0f172a;">intaglio voltado para cima</span>; suportes apenas na face externa (acabamento e conforto).</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-4 rounded-xl px-4 py-3" style="background:#0b2a5b;">
+<p class="text-xs" style="color:#cbd5e1;"><span style="font-weight:900;color:#ffffff;">Lembrete:</span> em biocompatíveis, pós-processo é parte do “produto clínico”.</p>
+</div>
+</div>
+</div>
+<!-- Right: Decision playbook -->
+<div class="col-span-4 flex flex-col space-y-6">
+<!-- Playbook -->
+    <a href="../software/link.html">
+<div class="rounded-2xl p-6" style="background:#0b2a5b;">
+<div class="flex items-center space-x-3">
+<div class="flex items-center justify-center rounded-lg" style="width:44px;height:44px;background:#0f9d74;">
+<i class="fa-solid fa-clipboard-list" style="color:#ffffff;font-size:18px;"></i>
+</div>
+<div>
+<p class="title-font text-base" style="font-weight:800;color:#ffffff;">Playbook (1 minuto)</p>
+<p class="text-xs" style="color:#cbd5e1;">Para decidir rápido sem perder qualidade</p>
+</div>
+</div>
+<div class="mt-5 space-y-3">
+<div class="rounded-xl px-4 py-3" style="background:#082247;border:1px solid rgba(255,255,255,0.12);">
+<p class="text-sm" style="color:#ffffff;font-weight:900;">1) Defina a superfície crítica</p>
+<p class="text-xs mt-1" style="color:#cbd5e1;">margens, intaglio, oclusal, paredes internas e furos</p>
+</div>
+<div class="rounded-xl px-4 py-3" style="background:#082247;border:1px solid rgba(255,255,255,0.12);">
+<p class="text-sm" style="color:#ffffff;font-weight:900;">2) Decida onde “nasce” a geometria</p>
+<p class="text-xs mt-1" style="color:#cbd5e1;">CAD (paramétrico) &gt; mesh editor (manual) para indicação clínica</p>
+</div>
+<div class="rounded-xl px-4 py-3" style="background:#082247;border:1px solid rgba(255,255,255,0.12);">
+<p class="text-sm" style="color:#ffffff;font-weight:900;">3) Valide no slicer</p>
+<p class="text-xs mt-1" style="color:#cbd5e1;">orientação + supports + islands + perfil de material</p>
+</div>
+</div>
+<div class="mt-5 rounded-xl px-4 py-3" style="background:#0f9d74;">
+<p class="text-sm" style="color:#ffffff;">
+<span style="font-weight:900;">Regra de ouro:</span> preservou superfície crítica + perfil validado = previsibilidade.
+              </p>
+</div>
+</div></a>
+<!-- Toolchain visual -->
+<div class="rounded-2xl p-6" style="background:#ffffff;border:1px solid #e2e8f0;">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<i class="fa-solid fa-diagram-project" style="color:#0b2a5b;font-size:16px;"></i>
+<p class="text-sm uppercase tracking-wider" style="color:#64748b;font-weight:800;">Stack recomendado</p>
+</div>
+<div class="flex items-center space-x-2">
+<div class="rounded-full" style="width:8px;height:8px;background:#0f9d74;"></div>
+<p class="text-xs" style="color:#64748b;">Onde investir tempo</p>
+</div>
+</div>
+<div class="mt-4 space-y-3">
+<div class="flex items-center justify-between rounded-xl px-4 py-3" style="background:#f8fafc;border:1px solid #e2e8f0;">
+<div class="flex items-center space-x-3">
+<div class="flex items-center justify-center rounded-lg" style="width:34px;height:34px;background:#ffffff;border:1px solid #e2e8f0;">
+<i class="fa-solid fa-broom" style="color:#0b2a5b;font-size:14px;"></i>
+</div>
+<p class="text-sm" style="color:#334155;"><span style="font-weight:900;color:#0f172a;">Mesh</span> (limpar/fechar)</p>
+</div>
+<p class="text-sm" style="color:#0f172a;font-weight:900;">5–10%</p>
+</div>
+<div class="flex items-center justify-between rounded-xl px-4 py-3" style="background:#f8fafc;border:1px solid #e2e8f0;">
+<div class="flex items-center space-x-3">
+<div class="flex items-center justify-center rounded-lg" style="width:34px;height:34px;background:#ffffff;border:1px solid #e2e8f0;">
+<i class="fa-solid fa-cube" style="color:#0b2a5b;font-size:14px;"></i>
+</div>
+<p class="text-sm" style="color:#334155;"><span style="font-weight:900;color:#0f172a;">CAD</span> (decisão clínica)</p>
+</div>
+<p class="text-sm" style="color:#0f172a;font-weight:900;">50–70%</p>
+</div>
+<div class="flex items-center justify-between rounded-xl px-4 py-3" style="background:#f8fafc;border:1px solid #e2e8f0;">
+<div class="flex items-center space-x-3">
+<div class="flex items-center justify-center rounded-lg" style="width:34px;height:34px;background:#ffffff;border:1px solid #e2e8f0;">
+<i class="fa-solid fa-layer-group" style="color:#0b2a5b;font-size:14px;"></i>
+</div>
+<p class="text-sm" style="color:#334155;"><span style="font-weight:900;color:#0f172a;">Slicer</span> (manufatura)</p>
+</div>
+<p class="text-sm" style="color:#0f172a;font-weight:900;">20–30%</p>
+</div>
+<div class="flex items-center justify-between rounded-xl px-4 py-3" style="background:#f8fafc;border:1px solid #e2e8f0;">
+<div class="flex items-center space-x-3">
+<div class="flex items-center justify-center rounded-lg" style="width:34px;height:34px;background:#ffffff;border:1px solid #e2e8f0;">
+<i class="fa-solid fa-shield-halved" style="color:#0b2a5b;font-size:14px;"></i>
+</div>
+<p class="text-sm" style="color:#334155;"><span style="font-weight:900;color:#0f172a;">Pós-processo</span> (segurança)</p>
+</div>
+<p class="text-sm" style="color:#0f172a;font-weight:900;">10–20%</p>
+</div>
+</div>
+<div class="mt-4 rounded-xl px-4 py-3" style="background:#e9f7f1;border:1px solid #bfe8d4;">
+<p class="text-xs" style="color:#0f9d74;font-weight:800;">Resultado: menos falhas previsíveis + mais consistência clínica</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="pt-5 flex items-center justify-between" style="border-top:1px solid #e2e8f0;">
+<p class="text-xs" style="color:#64748b;">Use este slide como “mapa de decisão” ao treinar equipe e padronizar protocolos</p>
+<p class="text-xs" style="color:#64748b;">Slide 12 • Conclusão</p>
+</div>
+</div>
+<!-- Right accent panel -->
+<div class="h-full" style="width:74px;background:#f1f5f9;border-left:1px solid #e2e8f0;">
+<div class="h-full flex flex-col justify-between items-center py-10">
+<div class="flex flex-col items-center space-y-10">
+<div class="rounded-full" style="width:12px;height:12px;background:#0f9d74;"></div>
+<div class="rounded-full" style="width:12px;height:12px;background:#0b2a5b;"></div>
+<div class="rounded-full" style="width:12px;height:12px;background:#cbd5e1;"></div>
+</div>
+<div class="transform -rotate-90">
+<p class="text-xs tracking-widest" style="color:#94a3b8;">CONCLUSÃO • DECISÃO • PADRONIZAÇÃO</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

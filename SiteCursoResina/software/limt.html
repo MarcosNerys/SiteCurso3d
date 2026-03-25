@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+    body{margin:0;background:#ffffff;}
+    .slide{
+      width:100vw;
+      height:100vh;
+      display:flex;
+      font-family:"Source Sans 3","Open Sans",Arial,sans-serif;
+      color:#0f172a;background:#ffffff;
+    }
+    .title-font{font-family:"Montserrat",Arial,sans-serif;}
+  </style>
+</head>
+<body>
+<div class="slide">
+<!-- Left visual rail -->
+<div class="h-full" style="width:88px;background:#0b2a5b;"></div>
+<!-- Main -->
+<div class="flex-1 h-full flex">
+<!-- Content -->
+<div class="flex-1 h-full px-14 py-12 flex flex-col" style="background:#ffffff;">
+<!-- Header -->
+<div class="flex items-start justify-between">
+<div class="flex items-center space-x-3">
+    <!-- button voltar -->
+     <a href="../software/mesh.html">
+<div class="flex items-center justify-center rounded-lg" style="width:44px;height:44px;background:#e9f7f1;border:1px solid #bfe8d4;">
+<i class="fa-solid fa-triangle-exclamation" style="color:#0f9d74;font-size:20px;"></i>
+</div></a>
+<div class="flex flex-col">
+<p class="text-sm tracking-wide" style="color:#334155;">Comparativo técnico • Edição de malha vs CAD odontológico</p>
+<p class="text-xs" style="color:#64748b;">Por que o Meshmixer é complementar — e não substitui um CAD dental</p>
+</div>
+</div>
+<div class="flex items-center space-x-2">
+<div class="rounded-full" style="width:10px;height:10px;background:#0f9d74;"></div>
+<p class="text-sm" style="color:#334155;">Limitações</p>
+</div>
+</div>
+<!-- Title -->
+<div class="mt-7">
+<p class="title-font text-4xl" style="font-weight:800;color:#0b2a5b;">Limitações do Meshmixer (vs CAD odontológico)</p>
+<p class="mt-2 text-lg" style="color:#334155;max-width:1030px;">
+          Excelente para <span style="font-weight:700;color:#0f172a;">reparo/limpeza de STL</span>, mas com lacunas quando o objetivo é
+          <span style="font-weight:700;color:#0f172a;">decisão clínica parametrizada</span> (margens, contatos, oclusão e manufatura controlada).
+        </p>
+</div>
+<!-- Main grid -->
+<div class="mt-6 flex-1 grid grid-cols-12 gap-8">
+<!-- Cards -->
+<div class="col-span-8 grid grid-cols-2 gap-6">
+<!-- Card 1 -->
+<div class="rounded-2xl p-6" style="background:#ffffff;border:1px solid #e2e8f0;">
+<div class="flex items-start justify-between">
+<div class="flex items-center space-x-3">
+<div class="flex items-center justify-center rounded-lg" style="width:44px;height:44px;background:#f1f5f9;border:1px solid #e2e8f0;">
+<i class="fa-solid fa-border-top-left" style="color:#0b2a5b;font-size:18px;"></i>
+</div>
+<div>
+<p class="text-base" style="font-weight:800;color:#0f172a;">Sem parâmetros odontológicos</p>
+<p class="text-xs" style="color:#64748b;">Dificulta padronizar precisão clínica</p>
+</div>
+</div>
+<div class="rounded-full px-3 py-1" style="background:#fff7ed;border:1px solid #fed7aa;">
+<p class="text-xs" style="color:#c2410c;font-weight:800;">CLÍNICO</p>
+</div>
+</div>
+<div class="mt-4 space-y-3">
+<div class="flex items-start space-x-3">
+<div class="rounded-full mt-2" style="width:8px;height:8px;background:#0f9d74;"></div>
+<p class="text-sm" style="color:#334155;"><span style="font-weight:700;color:#0f172a;">Margens</span> e linha de preparo (marcação/visualização especializada)</p>
+</div>
+<div class="flex items-start space-x-3">
+<div class="rounded-full mt-2" style="width:8px;height:8px;background:#0f9d74;"></div>
+<p class="text-sm" style="color:#334155;"><span style="font-weight:700;color:#0f172a;">Contatos</span> proximais/oclusais com métricas</p>
+</div>
+<div class="flex items-start space-x-3">
+<div class="rounded-full mt-2" style="width:8px;height:8px;background:#0f9d74;"></div>
+<p class="text-sm" style="color:#334155;"><span style="font-weight:700;color:#0f172a;">Gap de cimento</span> e espaços internos parametrizados</p>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="rounded-2xl p-6" style="background:#ffffff;border:1px solid #e2e8f0;">
+<div class="flex items-start justify-between">
+<div class="flex items-center space-x-3">
+<div class="flex items-center justify-center rounded-lg" style="width:44px;height:44px;background:#f1f5f9;border:1px solid #e2e8f0;">
+<i class="fa-solid fa-rotate" style="color:#0b2a5b;font-size:18px;"></i>
+</div>
+<div>
+<p class="text-base" style="font-weight:800;color:#0f172a;">Sem articulador virtual</p>
+<p class="text-xs" style="color:#64748b;">Oclusão dinâmica fora do escopo</p>
+</div>
+</div>
+<div class="rounded-full px-3 py-1" style="background:#eef2ff;border:1px solid #c7d2fe;">
+<p class="text-xs" style="color:#3730a3;font-weight:800;">OCLUSÃO</p>
+</div>
+</div>
+<div class="mt-4 space-y-3">
+<div class="flex items-start space-x-3">
+<div class="rounded-full mt-2" style="width:8px;height:8px;background:#0f9d74;"></div>
+<p class="text-sm" style="color:#334155;">Sem simulação de <span style="font-weight:700;color:#0f172a;">movimentos mandibulares</span> e contatos dinâmicos</p>
+</div>
+<div class="flex items-start space-x-3">
+<div class="rounded-full mt-2" style="width:8px;height:8px;background:#0f9d74;"></div>
+<p class="text-sm" style="color:#334155;">Sem parâmetros do articulador (ex.: condilar/Bennett) para ajuste reprodutível</p>
+</div>
+<div class="flex items-start space-x-3">
+<div class="rounded-full mt-2" style="width:8px;height:8px;background:#0f9d74;"></div>
+<p class="text-sm" style="color:#334155;">Mais risco de <span style="font-weight:700;color:#0f172a;">retrabalho</span> em prótese e ajustes em boca</p>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="rounded-2xl p-6" style="background:#ffffff;border:1px solid #e2e8f0;">
+<div class="flex items-start justify-between">
+<div class="flex items-center space-x-3">
+<div class="flex items-center justify-center rounded-lg" style="width:44px;height:44px;background:#f1f5f9;border:1px solid #e2e8f0;">
+<i class="fa-solid fa-bullseye" style="color:#0b2a5b;font-size:18px;"></i>
+</div>
+<div>
+<p class="text-base" style="font-weight:800;color:#0f172a;">Controle limitado por indicação</p>
+<p class="text-xs" style="color:#64748b;">Menos “guardrails” clínicos</p>
+</div>
+</div>
+<div class="rounded-full px-3 py-1" style="background:#f0fdf4;border:1px solid #bbf7d0;">
+<p class="text-xs" style="color:#166534;font-weight:800;">PRECISÃO</p>
+</div>
+</div>
+<div class="mt-4 space-y-3">
+<div class="flex items-start space-x-3">
+<div class="rounded-full mt-2" style="width:8px;height:8px;background:#0f9d74;"></div>
+<p class="text-sm" style="color:#334155;">Ferramentas genéricas: dependem muito de <span style="font-weight:700;color:#0f172a;">habilidade manual</span></p>
+</div>
+<div class="flex items-start space-x-3">
+<div class="rounded-full mt-2" style="width:8px;height:8px;background:#0f9d74;"></div>
+<p class="text-sm" style="color:#334155;">Ajustes finos para guias/splints/provisórios ficam menos padronizados</p>
+</div>
+<div class="flex items-start space-x-3">
+<div class="rounded-full mt-2" style="width:8px;height:8px;background:#0f9d74;"></div>
+<p class="text-sm" style="color:#334155;">Menos validações clínicas embutidas (espessura mínima, interferências, adaptação)</p>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="rounded-2xl p-6" style="background:#ffffff;border:1px solid #e2e8f0;">
+<div class="flex items-start justify-between">
+<div class="flex items-center space-x-3">
+<div class="flex items-center justify-center rounded-lg" style="width:44px;height:44px;background:#f1f5f9;border:1px solid #e2e8f0;">
+<i class="fa-solid fa-clipboard-list" style="color:#0b2a5b;font-size:18px;"></i>
+</div>
+<div>
+<p class="text-base" style="font-weight:800;color:#0f172a;">Baixa automação e gestão</p>
+<p class="text-xs" style="color:#64748b;">Processo menos rastreável</p>
+</div>
+</div>
+<div class="rounded-full px-3 py-1" style="background:#f8fafc;border:1px solid #e2e8f0;">
+<p class="text-xs" style="color:#0b2a5b;font-weight:800;">WORKFLOW</p>
+</div>
+</div>
+<div class="mt-4 space-y-3">
+<div class="flex items-start space-x-3">
+<div class="rounded-full mt-2" style="width:8px;height:8px;background:#0f9d74;"></div>
+<p class="text-sm" style="color:#334155;">Sem fluxo guiado por caso (tipo de indicação, passos e validações)</p>
+</div>
+<div class="flex items-start space-x-3">
+<div class="rounded-full mt-2" style="width:8px;height:8px;background:#0f9d74;"></div>
+<p class="text-sm" style="color:#334155;">Menos integração com scanners/CAD/CAM e bibliotecas odontológicas</p>
+</div>
+<div class="flex items-start space-x-3">
+<div class="rounded-full mt-2" style="width:8px;height:8px;background:#0f9d74;"></div>
+<p class="text-sm" style="color:#334155;">Padronização e auditoria do processo ficam mais difíceis</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right panel: When to use / What to do instead -->
+<div class="col-span-4 flex flex-col space-y-6">
+<!-- Decision panel -->
+  <a href="../software/cad.html">
+<div class="rounded-2xl p-6" style="background:#0b2a5b;">
+<div class="flex items-center space-x-3">
+<div class="flex items-center justify-center rounded-lg" style="width:44px;height:44px;background:#0f9d74;">
+<i class="fa-solid fa-route" style="color:#ffffff;font-size:18px;"></i>
+</div>
+<div>
+<p class="title-font text-base" style="font-weight:800;color:#ffffff;">Decisão prática</p>
+<p class="text-xs" style="color:#cbd5e1;">Escolha a ferramenta pelo objetivo clínico</p>
+</div>
+</div>
+<div class="mt-5 space-y-3">
+<div class="rounded-xl px-4 py-3" style="background:#082247;border:1px solid rgba(255,255,255,0.12);">
+<p class="text-sm" style="color:#ffffff;font-weight:800;">Use Meshmixer quando:</p>
+<p class="text-xs mt-1" style="color:#cbd5e1;">limpeza rápida, reparo de malha, recortes simples e correções pontuais em STL.</p>
+</div>
+<div class="rounded-xl px-4 py-3" style="background:#082247;border:1px solid rgba(255,255,255,0.12);">
+<p class="text-sm" style="color:#ffffff;font-weight:800;">Prefira CAD odontológico quando:</p>
+<p class="text-xs mt-1" style="color:#cbd5e1;">há margem, contatos, oclusão, base automatizada e validações por indicação.</p>
+</div>
+</div>
+<div class="mt-5 rounded-xl px-4 py-3" style="background:#0f9d74;">
+<p class="text-sm" style="color:#ffffff;">
+<span style="font-weight:900;">Mensagem-chave:</span> Meshmixer prepara a malha — CAD dental governa a decisão clínica.
+              </p>
+</div>
+</div></a>
+<!-- Risk note -->
+<div class="rounded-2xl p-6" style="background:#ffffff;border:1px solid #e2e8f0;">
+<div class="flex items-center space-x-3">
+<div class="flex items-center justify-center rounded-lg" style="width:44px;height:44px;background:#fff7ed;border:1px solid #fed7aa;">
+<i class="fa-solid fa-shield-halved" style="color:#c2410c;font-size:18px;"></i>
+</div>
+<div>
+<p class="title-font text-base" style="font-weight:800;color:#0f172a;">Risco típico</p>
+<p class="text-xs" style="color:#64748b;">Quando “funciona”, mas não é reprodutível</p>
+</div>
+</div>
+<div class="mt-4 space-y-3">
+<div class="flex items-start space-x-3">
+<i class="fa-solid fa-circle-xmark" style="color:#ef4444;font-size:16px;margin-top:2px;"></i>
+<p class="text-sm" style="color:#334155;">Ajustes manuais excessivos podem variar entre operadores e turnos</p>
+</div>
+<div class="flex items-start space-x-3">
+<i class="fa-solid fa-circle-xmark" style="color:#ef4444;font-size:16px;margin-top:2px;"></i>
+<p class="text-sm" style="color:#334155;">Sem parâmetros clínicos, a validação tende a acontecer tarde (no encaixe)</p>
+</div>
+<div class="flex items-start space-x-3">
+<i class="fa-solid fa-circle-check" style="color:#0f9d74;font-size:16px;margin-top:2px;"></i>
+<p class="text-sm" style="color:#334155;">Mitigação: padronizar CAD por indicação + checklist de slicing e pós-cura</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="pt-5 flex items-center justify-between" style="border-top:1px solid #e2e8f0;">
+<p class="text-xs" style="color:#64748b;">Contexto: use esta matriz para justificar investimento em CAD odontológico e reduzir retrabalho</p>
+<p class="text-xs" style="color:#64748b;">Slide 4 • Limitações</p>
+</div>
+</div>
+<!-- Right accent panel -->
+<div class="h-full" style="width:74px;background:#f1f5f9;border-left:1px solid #e2e8f0;">
+<div class="h-full flex flex-col justify-between items-center py-10">
+<div class="flex flex-col items-center space-y-10">
+<div class="rounded-full" style="width:12px;height:12px;background:#0f9d74;"></div>
+<div class="rounded-full" style="width:12px;height:12px;background:#cbd5e1;"></div>
+<div class="rounded-full" style="width:12px;height:12px;background:#0b2a5b;"></div>
+</div>
+<div class="transform -rotate-90">
+<p class="text-xs tracking-widest" style="color:#94a3b8;">LIMITAÇÕES • CLÍNICO • WORKFLOW</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

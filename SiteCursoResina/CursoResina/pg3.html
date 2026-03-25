@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Evolução: Tradicional vs Digital</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #f0f0f0;
+        }
+        /* .slide-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        } */
+        
+        /* Header Section */
+        .header {
+            padding: 40px 60px 20px 60px;
+            text-align: center;
+            z-index: 10;
+        }
+        
+        .title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 48px;
+            color: #1e293b;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: #3b82f6;
+        }
+
+        /* Main Content Grid */
+        .content-grid {
+            display: flex;
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        /* Columns */
+        .col-left {
+            flex: 1;
+            background-color: #f8fafc; /* Slate-50 */
+            padding: 40px 60px 60px 80px;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #e2e8f0;
+            position: relative;
+        }
+
+        .col-right {
+            flex: 1;
+            background-color: #eff6ff; /* Blue-50 */
+            padding: 40px 80px 60px 60px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Column Headers */
+        .col-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(0,0,0,0.1);
+        }
+
+        .col-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 32px;
+            margin-left: 15px;
+        }
+
+        .text-trad {
+            color: #64748b; /* Slate-500 */
+        }
+
+        .text-digi {
+            color: #2563eb; /* Blue-600 */
+        }
+
+        .col-icon {
+            font-size: 36px;
+        }
+
+        /* List Items */
+        .workflow-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .step-marker {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            margin-right: 15px;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .marker-trad {
+            background-color: #e2e8f0;
+            color: #64748b;
+        }
+
+        .marker-digi {
+            background-color: #dbeafe;
+            color: #2563eb;
+        }
+
+        .step-content h4 {
+            margin: 0 0 5px 0;
+            font-size: 20px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .step-content p {
+            margin: 0;
+            font-size: 16px;
+            color: #64748b;
+            line-height: 1.4;
+        }
+
+        /* Image Box in Digital Column */
+        .image-box {
+            margin-top: auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            height: 180px;
+            position: relative;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(37, 99, 235, 0.9);
+            color: white;
+            padding: 8px 15px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 14px;
+        }
+
+        /* Warning Box in Traditional Column */
+        .warning-box {
+            margin-top: auto;
+            background-color: #fef2f2;
+            border: 1px solid #fee2e2;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            height: 100px; /* Reduced height to balance layout */
+        }
+
+        .warning-icon {
+            font-size: 30px;
+            color: #ef4444;
+            margin-right: 20px;
+        }
+
+        .warning-text {
+            font-family: 'Roboto', sans-serif;
+            font-size: 16px;
+            color: #7f1d1d;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        /* VS Badge */
+        .vs-badge {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background-color: #1e293b;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 20px;
+            z-index: 20;
+            border: 4px solid #ffffff;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<div class="header">
+    <a href="../intro/pg1.html"><i class="fas fa-book-open" style="color: #0ea5e9; font-size: 40px; width: 100%;"></i></a>
+<h1 class="title">Evolução: Tradicional vs. Digital</h1>
+</div>
+<div class="content-grid">
+<!-- Left Column: Traditional -->
+<div class="col-left">
+<div class="col-header">
+<i class="fas fa-hand-holding-medical col-icon text-trad"></i>
+<h2 class="col-title text-trad">Fluxo Tradicional</h2>
+</div>
+<div class="workflow-step">
+<div class="step-marker marker-trad">1</div>
+<div class="step-content">
+<h4>Moldagem Física</h4>
+<p>Uso de moldeiras com alginato ou silicone. Desconforto e reflexo de vômito no paciente.</p>
+</div>
+</div>
+<div class="workflow-step">
+<div class="step-marker marker-trad">2</div>
+<div class="step-content">
+<h4>Modelos de Gesso</h4>
+<p>Processo de vazamento manual. Risco de bolhas, quebra e expansão do material.</p>
+</div>
+</div>
+<div class="workflow-step">
+<div class="step-marker marker-trad">3</div>
+<div class="step-content">
+<h4>Processo Artesanal</h4>
+<p>Enceramento e ajustes manuais. Dependência total da habilidade técnica.</p>
+</div>
+</div>
+<div class="warning-box">
+<i class="fas fa-exclamation-triangle warning-icon"></i>
+<p class="warning-text">Erros acumulativos em cada etapa física geram retrabalho e menor precisão final.</p>
+</div>
+</div>
+<!-- VS Badge in center -->
+<div class="vs-badge">VS</div>
+<!-- Right Column: Digital -->
+<div class="col-right">
+<div class="col-header">
+<i class="fas fa-laptop-medical col-icon text-digi"></i>
+<h2 class="col-title text-digi">Fluxo Digital</h2>
+</div>
+<div class="workflow-step">
+<div class="step-marker marker-digi">1</div>
+<div class="step-content">
+<h4>Escaneamento Intraoral</h4>
+<p>Captura óptica rápida e confortável. Geração imediata de arquivo 3D (STL/PLY).</p>
+</div>
+</div>
+<div class="workflow-step">
+<div class="step-marker marker-digi">2</div>
+<div class="step-content">
+<h4>CAD &amp; Planejamento</h4>
+<p>Design virtual com ferramentas de precisão micrométrica e simulação de resultados.</p>
+</div>
+</div>
+<div class="workflow-step">
+<div class="step-marker marker-digi">3</div>
+<div class="step-content">
+<h4>Fabricação CAM</h4>
+<p>Impressão 3D ou Fresagem automatizada. Fidelidade total ao projeto digital.</p>
+</div>
+</div>
+<div class="image-box">
+<img alt="Scanner Intraoral" src="https://page.gensparksite.com/slides_images/183a9908981e29a8d642794654980bc9.webp"/>
+<div class="image-caption">
+<p>Maior previsibilidade e eficiência clínica</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

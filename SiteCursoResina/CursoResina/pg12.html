@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Comparativo: Tradicional vs Digital</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #f8fafc;
+        }
+        /* .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        } */
+
+        /* Header */
+        .header {
+            padding: 40px 60px 20px 60px;
+            z-index: 10;
+        }
+        
+        .title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 44px;
+            color: #1e3a8a; /* Blue-900 */
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            font-family: 'Roboto', sans-serif;
+            font-size: 20px;
+            color: #64748b;
+            font-weight: 300;
+        }
+
+        /* Table Container */
+        .table-container {
+            flex: 1;
+            padding: 20px 60px 60px 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            background-color: white;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Table Header */
+        .comparison-table thead tr {
+            background-color: #1e293b;
+            color: white;
+        }
+
+        .comparison-table th {
+            padding: 25px;
+            text-align: left;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .comparison-table th:first-child {
+            width: 20%;
+            background-color: #0f172a; /* Darker Slate */
+            padding-left: 40px;
+        }
+
+        .comparison-table th:nth-child(2) {
+            width: 40%;
+            background-color: #94a3b8; /* Slate-400 for Traditional */
+        }
+
+        .comparison-table th:nth-child(3) {
+            width: 40%;
+            background-color: #2563eb; /* Blue-600 for Digital */
+        }
+
+        /* Table Body */
+        .comparison-table tbody tr {
+            transition: background-color 0.2s;
+        }
+
+        .comparison-table tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .comparison-table tbody tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        .comparison-table td {
+            padding: 20px 25px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 16px;
+            color: #475569;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .comparison-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table td:first-child {
+            font-weight: 700;
+            color: #1e293b;
+            font-family: 'Montserrat', sans-serif;
+            padding-left: 40px;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        .comparison-table td:nth-child(2) {
+            border-right: 1px solid #e2e8f0;
+            position: relative;
+        }
+
+        .comparison-table td:nth-child(3) {
+            background-color: rgba(239, 246, 255, 0.4); /* Very light blue tint */
+            font-weight: 500;
+            color: #1e3a8a;
+        }
+
+        /* Icons & Status */
+        .cell-content {
+            display: flex;
+            align-items: center;
+        }
+
+        .icon-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+            font-size: 14px;
+        }
+
+        /* Status Colors */
+        .status-negative { background-color: #fee2e2; color: #ef4444; }
+        .status-positive { background-color: #dcfce7; color: #10b981; }
+        .status-neutral { background-color: #f1f5f9; color: #64748b; }
+        .status-digital { background-color: #dbeafe; color: #2563eb; }
+
+        /* Highlight winner */
+        .winner-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px 8px;
+            background-color: #dcfce7;
+            color: #166534;
+            border-radius: 99px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-left: auto;
+        }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Header -->
+<div class="header">
+    <a href="../CursoResina/pg5.html"><i class="fas fa-book-open" style="color: #0ea5e9; font-size: 40px; width: 100%;"></i></a>
+<h1 class="title">Tradicional vs Digital: Comparativo Final</h1>
+<p class="subtitle">Análise detalhada de eficiência e resultados clínicos</p>
+</div>
+<!-- Content -->
+<div class="table-container">
+<table class="comparison-table">
+<thead>
+<tr>
+<th>Critério</th>
+<th><i class="fas fa-hand-holding-medical mr-2"></i> Método Tradicional</th>
+<th><i class="fas fa-laptop-medical mr-2"></i> Fluxo Digital</th>
+</tr>
+</thead>
+<tbody>
+<!-- Row 1: Precisão -->
+<tr>
+<td>Precisão</td>
+<td>
+<div class="cell-content">
+<div class="icon-circle status-negative"><i class="fas fa-times"></i></div>
+<p>Suscetível a distorções do material de moldagem e expansão do gesso.</p>
+</div>
+</td>
+<td>
+<div class="cell-content">
+<div class="icon-circle status-positive"><i class="fas fa-check"></i></div>
+<p>Alta fidelidade baseada em dados micrométricos e imutáveis.</p>
+<span class="winner-badge">Superior</span>
+</div>
+</td>
+</tr>
+<!-- Row 2: Tempo de Cadeira -->
+<tr>
+<td>Tempo Clínico</td>
+<td>
+<div class="cell-content">
+<div class="icon-circle status-neutral"><i class="fas fa-clock"></i></div>
+<p>Longo (Preparo + Moldagem + Tempo de presa do material).</p>
+</div>
+</td>
+<td>
+<div class="cell-content">
+<div class="icon-circle status-digital"><i class="fas fa-bolt"></i></div>
+<p>Reduzido (Escaneamento rápido e envio imediato).</p>
+</div>
+</td>
+</tr>
+<!-- Row 3: Retrabalho -->
+<tr>
+<td>Retrabalho</td>
+<td>
+<div class="cell-content">
+<div class="icon-circle status-negative"><i class="fas fa-exclamation-triangle"></i></div>
+<p>Frequente (Bolhas, rasgos ou falhas só vistas no laboratório).</p>
+</div>
+</td>
+<td>
+<div class="cell-content">
+<div class="icon-circle status-positive"><i class="fas fa-shield-alt"></i></div>
+<p>Mínimo (Visualização e correção imediata em tela).</p>
+</div>
+</td>
+</tr>
+<!-- Row 4: Armazenamento -->
+<tr>
+<td>Armazenamento</td>
+<td>
+<div class="cell-content">
+<div class="icon-circle status-neutral"><i class="fas fa-box-open"></i></div>
+<p>Físico (Modelos de gesso ocupam espaço e podem quebrar).</p>
+</div>
+</td>
+<td>
+<div class="cell-content">
+<div class="icon-circle status-digital"><i class="fas fa-cloud"></i></div>
+<p>Digital (Arquivos STL em Nuvem ou HD, sem ocupar espaço físico).</p>
+</div>
+</td>
+</tr>
+<!-- Row 5: Comunicação -->
+<tr>
+<td>Comunicação</td>
+<td>
+<div class="cell-content">
+<div class="icon-circle status-neutral"><i class="fas fa-truck"></i></div>
+<p>Lenta e Analógica (Transporte físico e fichas de papel).</p>
+</div>
+</td>
+<td>
+<div class="cell-content">
+<div class="icon-circle status-digital"><i class="fas fa-paper-plane"></i></div>
+<p>Instantânea e Integrada (Envio online e chat direto).</p>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</body>
+</html>

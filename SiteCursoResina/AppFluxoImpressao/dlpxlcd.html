@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DLP vs LCD - Comparação Lado a Lado</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&amp;family=Roboto+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        :root {
+            --bg-dark: #0f172a;
+            --accent-purple: #a855f7; /* DLP Theme */
+            --accent-orange: #f97316; /* LCD Theme */
+            --text-light: #f8fafc;
+            --text-gray: #94a3b8;
+            --glass-bg: rgba(30, 41, 59, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background-image: url("https://www.genspark.ai/image_placeholder.png");
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Overlay */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.95);
+            z-index: 1;
+        }
+
+        /* Ambient Glows */
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: 2;
+            opacity: 0.3;
+        }
+
+        .glow-left {
+            top: 20%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background-color: var(--accent-purple);
+        }
+
+        .glow-right {
+            bottom: 20%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background-color: var(--accent-orange);
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            padding: 40px 60px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        header {
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 900;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-family: 'Roboto Mono', monospace;
+            color: var(--text-gray);
+            font-size: 16px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 10px;
+            display: block;
+        }
+
+        /* Comparison Layout */
+        .comparison-wrapper {
+            display: flex;
+            flex: 1;
+            gap: 40px;
+            position: relative;
+        }
+
+        /* VS Badge */
+        .vs-badge {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background-color: var(--bg-dark);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+            font-weight: 900;
+            font-style: italic;
+            font-size: 20px;
+            color: var(--text-light);
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        /* Columns */
+        .col-tech {
+            flex: 1;
+            background-color: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+
+        .col-dlp {
+            border-top: 4px solid var(--accent-purple);
+        }
+
+        .col-lcd {
+            border-top: 4px solid var(--accent-orange);
+        }
+
+        /* Column Header */
+        .tech-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .tech-title {
+            font-size: 32px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .tech-icon {
+            font-size: 32px;
+            opacity: 0.8;
+        }
+
+        .col-dlp .tech-title, .col-dlp .tech-icon { color: var(--accent-purple); }
+        .col-lcd .tech-title, .col-lcd .tech-icon { color: var(--accent-orange); }
+
+        /* Mechanism Section */
+        .mechanism {
+            margin-bottom: 25px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .mech-title {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--text-gray);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .mech-text {
+            font-size: 15px;
+            line-height: 1.5;
+            margin: 0;
+            color: #e2e8f0;
+        }
+
+        /* Pros & Cons Lists */
+        .list-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .list-group {
+            margin-bottom: 10px;
+        }
+
+        .list-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+            letter-spacing: 1px;
+        }
+        
+        .title-pros { color: #4ade80; } /* Green */
+        .title-cons { color: #f87171; } /* Red */
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            font-size: 14px;
+            line-height: 1.4;
+            color: var(--text-gray);
+        }
+
+        .feature-icon {
+            margin-right: 10px;
+            margin-top: 3px;
+            font-size: 12px;
+        }
+
+        /* Footer */
+        .footer-note {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-gray);
+            opacity: 0.6;
+            font-family: 'Roboto Mono', monospace;
+        }
+
+    </style>
+</head>
+<body>
+    <a href="../AppFluxoImpressao/pg6.html">
+<div class="overlay"></div>
+<div class="glow-orb glow-left"></div>
+<div class="glow-orb glow-right"></div>
+<div class="container">
+<header>
+<h1>DLP <span style="color: #64748b; margin: 0 10px;">vs</span> LCD</h1>
+<span class="subtitle">Tecnologias de Projeção em Resina</span>
+</header>
+<div class="comparison-wrapper">
+<div class="vs-badge">VS</div>
+<!-- DLP Column -->
+<div class="col-tech col-dlp">
+<div class="tech-header">
+<h2 class="tech-title">DLP</h2>
+<i class="fa-solid fa-film tech-icon"></i>
+</div>
+<div class="mechanism">
+<span class="mech-title">Como Funciona</span>
+<p class="mech-text">Um <strong>projetor digital</strong> exibe a imagem de uma camada inteira de uma só vez, curando a resina simultaneamente.</p>
+</div>
+<div class="list-section">
+<div class="list-group">
+<span class="list-title title-pros">Vantagens</span>
+<div class="feature-item">
+<i class="fa-solid fa-check feature-icon" style="color: #4ade80;"></i>
+<p><strong>Velocidade:</strong> Mais rápida que SLA pois cura a camada inteira de uma vez.</p>
+</div>
+<div class="feature-item">
+<i class="fa-solid fa-check feature-icon" style="color: #4ade80;"></i>
+<p><strong>Eficiência:</strong> Ideal para produção em lote de peças pequenas.</p>
+</div>
+<div class="feature-item">
+<i class="fa-solid fa-check feature-icon" style="color: #4ade80;"></i>
+<p><strong>Durabilidade:</strong> O projetor tem vida útil muito longa.</p>
+</div>
+</div>
+<div class="list-group">
+<span class="list-title title-cons">Limitações</span>
+<div class="feature-item">
+<i class="fa-solid fa-xmark feature-icon" style="color: #f87171;"></i>
+<p><strong>Resolução Fixa:</strong> Depende da resolução nativa do projetor.</p>
+</div>
+<div class="feature-item">
+<i class="fa-solid fa-xmark feature-icon" style="color: #f87171;"></i>
+<p><strong>Pixelização:</strong> Pode ocorrer efeito "escada" em superfícies curvas (voxels).</p>
+</div>
+</div>
+</div>
+</div>
+<!-- LCD Column -->
+<div class="col-tech col-lcd">
+<div class="tech-header">
+<h2 class="tech-title">LCD</h2>
+<i class="fa-solid fa-table-cells tech-icon"></i>
+</div>
+<div class="mechanism">
+<span class="mech-title">Como Funciona (MSLA)</span>
+<p class="mech-text">Uma <strong>tela LCD</strong> atua como máscara sobre uma fonte de luz LED, permitindo a passagem de luz apenas nos pixels da camada.</p>
+</div>
+<div class="list-section">
+<div class="list-group">
+<span class="list-title title-pros">Vantagens</span>
+<div class="feature-item">
+<i class="fa-solid fa-check feature-icon" style="color: #4ade80;"></i>
+<p><strong>Custo Acessível:</strong> A tecnologia mais barata e popular atualmente.</p>
+</div>
+<div class="feature-item">
+<i class="fa-solid fa-check feature-icon" style="color: #4ade80;"></i>
+<p><strong>Alta Qualidade:</strong> Telas 4K e 8K oferecem resolução incrível.</p>
+</div>
+<div class="feature-item">
+<i class="fa-solid fa-check feature-icon" style="color: #4ade80;"></i>
+<p><strong>Rapidez:</strong> Tão rápida quanto a DLP (cura por camada).</p>
+</div>
+</div>
+<div class="list-group">
+<span class="list-title title-cons">Limitações</span>
+<div class="feature-item">
+<i class="fa-solid fa-xmark feature-icon" style="color: #f87171;"></i>
+<p><strong>Vida Útil:</strong> O painel LCD se degrada com o calor UV e precisa ser trocado.</p>
+</div>
+<div class="feature-item">
+<i class="fa-solid fa-xmark feature-icon" style="color: #f87171;"></i>
+<p><strong>Uniformidade:</strong> A luz pode ser menos uniforme nas bordas comparada ao DLP.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+    </a>
+</body>
+</html>

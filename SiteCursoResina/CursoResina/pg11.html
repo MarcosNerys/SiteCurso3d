@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Benefícios do Fluxo Digital</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #f8fafc;
+        }
+        /* .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        } */
+
+        /* Decorative Background Elements */
+        .bg-shape {
+            position: absolute;
+            border-radius: 50%;
+            z-index: 0;
+            opacity: 0.4;
+        }
+        .bg-shape-1 {
+            top: -100px;
+            right: -50px;
+            width: 400px;
+            height: 400px;
+            background-color: #eff6ff; /* Blue-50 */
+        }
+        .bg-shape-2 {
+            bottom: -50px;
+            left: -50px;
+            width: 300px;
+            height: 300px;
+            background-color: #f0fdf4; /* Green-50 */
+        }
+
+        /* Header */
+        .header {
+            padding: 40px 60px 20px 60px;
+            z-index: 10;
+        }
+        
+        .title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 44px;
+            color: #1e3a8a; /* Blue-900 */
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            font-family: 'Roboto', sans-serif;
+            font-size: 20px;
+            color: #64748b;
+            font-weight: 300;
+        }
+
+        /* Benefits Grid */
+        .grid-container {
+            flex: 1;
+            padding: 10px 60px 50px 60px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 24px;
+            z-index: 10;
+        }
+
+        .benefit-card {
+            background-color: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            display: flex;
+            align-items: flex-start;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border-color: #cbd5e1;
+        }
+
+        /* Icon Styling */
+        .icon-wrapper {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        /* Specific Colors per Card */
+        .card-1 .icon-wrapper { background-color: #eff6ff; color: #2563eb; } /* Blue */
+        .card-2 .icon-wrapper { background-color: #ecfdf5; color: #059669; } /* Emerald */
+        .card-3 .icon-wrapper { background-color: #fff7ed; color: #ea580c; } /* Orange */
+        .card-4 .icon-wrapper { background-color: #f5f3ff; color: #7c3aed; } /* Violet */
+        .card-5 .icon-wrapper { background-color: #ecfeff; color: #0891b2; } /* Cyan */
+        .card-6 .icon-wrapper { background-color: #f0fdfa; color: #0d9488; } /* Teal */
+
+        /* Text Content */
+        .text-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            color: #334155;
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .card-desc {
+            font-family: 'Roboto', sans-serif;
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* Bottom Bar */
+        .bottom-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            display: flex;
+        }
+        .bar-seg { flex: 1; height: 100%; }
+        .bg-blue { background-color: #3b82f6; }
+        .bg-green { background-color: #10b981; }
+        .bg-orange { background-color: #f97316; }
+        .bg-purple { background-color: #8b5cf6; }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Decor -->
+<div class="bg-shape bg-shape-1"></div>
+<div class="bg-shape bg-shape-2"></div>
+<!-- Header -->
+<div class="header">
+    <a href="./pg13.html"><i class="fas fa-book-open" style="color: #0ea5e9; font-size: 40px; width: 100%;"></i></a>
+<h1 class="title">Benefícios do Fluxo Digital</h1>
+<p class="subtitle">Por que migrar do analógico para o digital?</p>
+</div>
+<!-- Main Grid -->
+<div class="grid-container">
+<!-- Card 1: Precisão -->
+<div class="benefit-card card-1">
+<div class="icon-wrapper">
+<i class="fas fa-bullseye"></i>
+</div>
+<div class="text-content">
+<h3 class="card-title">Precisão e Reprodutibilidade</h3>
+<p class="card-desc">Elimina distorções de materiais de moldagem e expansão do gesso, garantindo adaptação micrométrica.</p>
+</div>
+</div>
+<!-- Card 2: Eficiência -->
+<div class="benefit-card card-2">
+<div class="icon-wrapper">
+<i class="fas fa-stopwatch"></i>
+</div>
+<div class="text-content">
+<h3 class="card-title">Eficiência Operacional</h3>
+<p class="card-desc">Redução drástica do tempo clínico e laboratorial. Fluxos mais rápidos sem etapas de transporte físico.</p>
+</div>
+</div>
+<!-- Card 3: Erros -->
+<div class="benefit-card card-3">
+<div class="icon-wrapper">
+<i class="fas fa-magnifying-glass-chart"></i>
+</div>
+<div class="text-content">
+<h3 class="card-title">Detecção de Erros</h3>
+<p class="card-desc">Visualização ampliada e imediata do preparo na tela, permitindo correção antes da finalização do arquivo.</p>
+</div>
+</div>
+<!-- Card 4: Paciente -->
+<div class="benefit-card card-4">
+<div class="icon-wrapper">
+<i class="fas fa-smile-beam"></i>
+</div>
+<div class="text-content">
+<h3 class="card-title">Experiência do Paciente</h3>
+<p class="card-desc">Maior conforto sem moldeiras físicas, menor tempo de cadeira e efeito "uau" com a tecnologia visual.</p>
+</div>
+</div>
+<!-- Card 5: Integração -->
+<div class="benefit-card card-5">
+<div class="icon-wrapper">
+<i class="fas fa-network-wired"></i>
+</div>
+<div class="text-content">
+<h3 class="card-title">Integração Clínica-Lab</h3>
+<p class="card-desc">Envio instantâneo de arquivos (STL) para o laboratório, facilitando a comunicação e discussão do caso.</p>
+</div>
+</div>
+<!-- Card 6: Sustentabilidade -->
+<div class="benefit-card card-6">
+<div class="icon-wrapper">
+<i class="fas fa-leaf"></i>
+</div>
+<div class="text-content">
+<h3 class="card-title">Sustentabilidade</h3>
+<p class="card-desc">Redução de resíduos biológicos, materiais de moldagem, gesso e transporte físico de modelos.</p>
+</div>
+</div>
+</div>
+<!-- Decorative Bottom Bar -->
+<div class="bottom-bar">
+<div class="bar-seg bg-blue"></div>
+<div class="bar-seg bg-green"></div>
+<div class="bar-seg bg-orange"></div>
+<div class="bar-seg bg-purple"></div>
+</div>
+</div>
+</body>
+</html>

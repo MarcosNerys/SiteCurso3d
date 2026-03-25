@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Do Paciente ao Objeto: Fluxo Integrado</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #f8fafc;
+        }
+        /* .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        } */
+
+        /* Header */
+        .header {
+            padding: 40px 60px 20px 60px;
+            z-index: 10;
+        }
+        
+        .title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 48px;
+            color: #1e3a8a; /* Blue-900 */
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-family: 'Roboto', sans-serif;
+            font-size: 22px;
+            color: #64748b;
+            font-weight: 300;
+        }
+
+        /* Workflow Container */
+        .workflow-container {
+            flex: 1;
+            padding: 20px 60px 60px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        /* Background Connecting Line */
+        .connecting-line {
+            position: absolute;
+            top: 50%;
+            left: 100px;
+            right: 100px;
+            height: 4px;
+            background-color: #e2e8f0;
+            z-index: 0;
+            transform: translateY(-50%);
+        }
+
+        /* Step Card */
+        .step-card {
+            width: 200px;
+            height: 280px;
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            z-index: 10;
+            position: relative;
+            transition: transform 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: #bfdbfe;
+        }
+
+        /* Step Number Badge */
+        .step-badge {
+            position: absolute;
+            top: -15px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            border: 3px solid white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Icon Container */
+        .icon-container {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+
+        /* Colors for Steps */
+        /* Step 1 */
+        .step-1 .step-badge { background-color: #94a3b8; }
+        .step-1 .icon-container { background-color: #f1f5f9; color: #64748b; }
+        
+        /* Step 2 */
+        .step-2 .step-badge { background-color: #3b82f6; }
+        .step-2 .icon-container { background-color: #eff6ff; color: #3b82f6; }
+
+        /* Step 3 */
+        .step-3 .step-badge { background-color: #8b5cf6; }
+        .step-3 .icon-container { background-color: #f5f3ff; color: #8b5cf6; }
+
+        /* Step 4 */
+        .step-4 .step-badge { background-color: #10b981; }
+        .step-4 .icon-container { background-color: #ecfdf5; color: #10b981; }
+
+        /* Step 5 */
+        .step-5 .step-badge { background-color: #f59e0b; }
+        .step-5 .icon-container { background-color: #fffbeb; color: #f59e0b; }
+
+        /* Step Text */
+        .step-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            color: #1e293b;
+            text-align: center;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .step-desc {
+            font-family: 'Roboto', sans-serif;
+            font-size: 13px;
+            color: #64748b;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        /* Arrows between steps */
+        .arrow-connector {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #cbd5e1;
+            font-size: 24px;
+            z-index: 5;
+        }
+
+        .arrow-1 { left: 22%; }
+        .arrow-2 { left: 42%; }
+        .arrow-3 { left: 62%; }
+        .arrow-4 { left: 82%; }
+
+        /* Bottom Legend/Key */
+        .legend {
+            display: flex;
+            justify-content: center;
+            padding-bottom: 30px;
+            gap: 40px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            font-family: 'Roboto', sans-serif;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Header -->
+<div class="header">
+    <a href="../index.html"><i class="fas fa-book-open" style="color: #0ea5e9; font-size: 40px; width: 100%;"></i></a>
+<h1 class="title">Do Paciente ao Objeto: Fluxo Integrado</h1>
+<p class="subtitle">A jornada completa do tratamento digital em 5 etapas</p>
+</div>
+<!-- Workflow Visualization -->
+<div class="workflow-container">
+<div class="connecting-line"></div>
+<!-- Arrows -->
+<i class="fas fa-chevron-right arrow-connector arrow-1"></i>
+<i class="fas fa-chevron-right arrow-connector arrow-2"></i>
+<i class="fas fa-chevron-right arrow-connector arrow-3"></i>
+<i class="fas fa-chevron-right arrow-connector arrow-4"></i>
+<!-- Step 1: Paciente/Preparo -->
+<div class="step-card step-1">
+<div class="step-badge">1</div>
+<div class="icon-container">
+<i class="fas fa-user-injured"></i>
+</div>
+<h3 class="step-title">Paciente &amp; Preparo</h3>
+<p class="step-desc">
+                Diagnóstico clínico e preparo dental adequado para leitura óptica (afastamento gengival).
+            </p>
+</div>
+<!-- Step 2: Escaneamento -->
+<a href="../CursoResina/pg6.html">
+    <div class="step-card step-2">
+<div class="step-badge">2</div>
+<div class="icon-container">
+<i class="fas fa-magic"></i>
+</div>
+<h3 class="step-title">Escaneamento (IOS)</h3>
+<p class="step-desc">
+                Digitalização intraoral e geração do modelo virtual (STL/PLY) em tempo real.
+            </p>
+</div></a>
+<!-- Step 3: CAD -->
+<a href="../CursoResina/pg7.html"><div class="step-card step-3">
+<div class="step-badge">3</div>
+<div class="icon-container">
+<i class="fas fa-laptop-medical"></i>
+</div>
+<h3 class="step-title">Planejamento CAD</h3>
+<p class="step-desc">
+                Design da restauração, alinhadores ou guias com ajustes de oclusão e anatomia.
+            </p>
+</div></a>
+<!-- Step 4: CAM -->
+<a href="../CursoResina/pg8.html"><div class="step-card step-4">
+<div class="step-badge">4</div>
+<div class="icon-container">
+<i class="fas fa-cogs"></i>
+</div>
+<h3 class="step-title">Fabricação CAM</h3>
+<p class="step-desc">
+                Materialização via Fresagem (blocos) ou Impressão 3D (resinas fotopolimerizáveis).
+            </p>
+</div></a>
+<!-- Step 5: Entrega -->
+<div class="step-card step-5">
+<div class="step-badge">5</div>
+<div class="icon-container">
+<i class="fas fa-check-circle"></i>
+</div>
+<h3 class="step-title">Acabamento &amp; Entrega</h3>
+<p class="step-desc">
+                Pós-processamento (cura/polimento), cimentação e ajuste final em boca.
+            </p>
+</div>
+</div>
+<!-- Legend -->
+<div class="legend">
+<div class="legend-item">
+<div class="legend-dot" style="background-color: #94a3b8;"></div>
+<span>Etapa Clínica Inicial</span>
+</div>
+<div class="legend-item">
+<div class="legend-dot" style="background-color: #3b82f6;"></div>
+<span>Digitalização</span>
+</div>
+<div class="legend-item">
+<div class="legend-dot" style="background-color: #8b5cf6;"></div>
+<span>Design Virtual</span>
+</div>
+<div class="legend-item">
+<div class="legend-dot" style="background-color: #10b981;"></div>
+<span>Produção Física</span>
+</div>
+<div class="legend-item">
+<div class="legend-dot" style="background-color: #f59e0b;"></div>
+<span>Finalização</span>
+</div>
+</div>
+</div>
+</body>
+</html>

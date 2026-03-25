@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Resina para Dentaduras</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            font-family: 'Roboto', sans-serif;
+            background-color: #0f172a;
+            color: white;
+        }
+
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            position: relative;
+            background-color: #0B1121;
+            overflow: hidden;
+        }
+
+        /* Pink/Gingival Theme Adaptation */
+        .bg-medical-shape {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 65%;
+            height: 100%;
+            background-color: rgba(236, 72, 153, 0.05); /* Pink 500 low opacity */
+            clip-path: polygon(20% 0, 100% 0, 100% 100%, 0% 100%);
+            z-index: 0;
+        }
+
+        .glow-pink {
+            position: absolute;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            width: 600px;
+            height: 600px;
+            background-color: rgba(236, 72, 153, 0.08);
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+        }
+
+        .grid-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.07;
+            background-image: radial-gradient(#ffffff 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: 1;
+        }
+
+        /* Layout */
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            width: 100%;
+            height: 100%;
+            padding: 50px 60px;
+            gap: 50px;
+        }
+
+        /* Left Column: Visual & Identity */
+        .identity-col {
+            flex: 0 0 35%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            padding-right: 40px;
+        }
+
+        .number-tag {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 80px;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.05);
+            line-height: 1;
+            position: absolute;
+            top: 40px;
+            left: 40px;
+        }
+
+        .icon-container {
+            width: 140px;
+            height: 140px;
+            background-color: rgba(131, 24, 67, 0.2); /* Dark Pink/Rose */
+            border: 2px solid #ec4899; /* Pink 500 */
+            border-radius: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            box-shadow: 0 0 30px rgba(236, 72, 153, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-icon {
+            font-size: 64px;
+            color: #f472b6; /* Pink 400 */
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: white;
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .eng-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            font-weight: 300;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        .quick-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 16px;
+            background-color: rgba(236, 72, 153, 0.1);
+            border: 1px solid rgba(236, 72, 153, 0.3);
+            border-radius: 50px;
+            color: #f472b6;
+            font-size: 14px;
+            width: fit-content;
+            margin-bottom: 10px;
+        }
+
+        /* Right Column: Details */
+        .details-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .detail-card {
+            background-color: rgba(30, 41, 59, 0.6);
+            border-left: 4px solid #ec4899; /* Pink Border */
+            border-radius: 0 12px 12px 0;
+            padding: 24px;
+            position: relative;
+            backdrop-filter: blur(5px);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .card-icon {
+            width: 32px;
+            height: 32px;
+            background-color: rgba(236, 72, 153, 0.2);
+            color: #f472b6;
+            border-radius: 6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 12px;
+            font-size: 16px;
+        }
+
+        .card-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .card-content {
+            font-size: 16px;
+            color: #cbd5e1;
+            line-height: 1.5;
+            padding-left: 44px;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: start;
+            margin-bottom: 6px;
+        }
+
+        .list-bullet {
+            color: #ec4899;
+            margin-right: 8px;
+            margin-top: 5px;
+            font-size: 12px;
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background-color: rgba(236, 72, 153, 0.05); 
+            border: 1px solid rgba(236, 72, 153, 0.3);
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .warning-icon {
+            color: #f472b6;
+            font-size: 24px;
+            margin-right: 16px;
+        }
+
+        .warning-text {
+            color: #fbcfe8;
+            font-size: 14px;
+        }
+        
+        /* Floating Element */
+        .scan-line {
+            position: absolute;
+            top: 20%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(236, 72, 153, 0.5);
+            box-shadow: 0 0 10px #ec4899;
+            animation: scan 4s linear infinite;
+            z-index: 20;
+            opacity: 0;
+        }
+
+        @keyframes scan {
+            0% { top: 10%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 90%; opacity: 0; }
+        }
+
+        .model-mockup {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            opacity: 0.1;
+            font-size: 200px;
+            color: #ec4899;
+            transform: rotate(-15deg);
+        }
+
+    </style>
+</head>
+<body>
+    <a href="../resinas/resina.html">
+<div class="slide-container">
+<!-- Background Elements -->
+<div class="bg-medical-shape"></div>
+<div class="glow-pink"></div>
+<div class="grid-pattern"></div>
+<div class="model-mockup">
+<i class="fas fa-teeth"></i>
+</div>
+<div class="content-wrapper">
+<span class="number-tag">07</span>
+<!-- Left Column: Identity -->
+<div class="identity-col">
+<div class="icon-container">
+<i class="fas fa-teeth main-icon"></i>
+<!-- Scanning effect inside icon box -->
+<div class="scan-line"></div>
+</div>
+<div class="quick-tag">
+<i class="fas fa-tooth" style="margin-right: 8px;"></i> Próteses Removíveis
+                </div>
+<h1>Resina para<br/>Dentaduras</h1>
+<p class="eng-title">Denture Base Resin</p>
+<p style="color: #94a3b8; font-size: 16px; line-height: 1.6;">
+                    Material de alto desempenho e biocompatibilidade para fabricação direta de bases de próteses com estética gengival natural.
+                </p>
+</div>
+<!-- Right Column: Technical Details -->
+<div class="details-col">
+<!-- Characteristics Card -->
+<div class="detail-card">
+<div class="card-header">
+<div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+<p class="card-title">Características Principais</p>
+</div>
+<div class="card-content">
+<div class="list-item">
+<i class="fas fa-check list-bullet"></i>
+<p>Alta durabilidade e resistência à fratura.</p>
+</div>
+<div class="list-item">
+<i class="fas fa-check list-bullet"></i>
+<p>Estética gengival realista (disponível em vários tons).</p>
+</div>
+<div class="list-item">
+<i class="fas fa-check list-bullet"></i>
+<p>Baixa sorção de fluidos e odores.</p>
+</div>
+</div>
+</div>
+<!-- Applications Card -->
+<div class="detail-card">
+<div class="card-header">
+<div class="card-icon"><i class="fas fa-user-md"></i></div>
+<p class="card-title">Aplicações Clínicas</p>
+</div>
+<div class="card-content">
+<div class="list-item">
+<i class="fas fa-chevron-right list-bullet"></i>
+<p>Bases para Próteses Totais (Dentaduras).</p>
+</div>
+<div class="list-item">
+<i class="fas fa-chevron-right list-bullet"></i>
+<p>Próteses Parciais Removíveis.</p>
+</div>
+<div class="list-item">
+<i class="fas fa-chevron-right list-bullet"></i>
+<p>Bases de prova para registro oclusal.</p>
+</div>
+</div>
+</div>
+<!-- Warning / Protocol -->
+<div class="warning-box">
+<i class="fas fa-file-medical-alt warning-icon"></i>
+<div>
+<p style="font-weight: 700; color: #f472b6; margin-bottom: 4px;">Regulamentação e Segurança</p>
+<p class="warning-text">
+                            Produto classificado como dispositivo médico. Obrigatório seguir normas ISO/ANVISA e instruções de cura do fabricante para garantir biocompatibilidade.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</a>
+</body>
+</html>

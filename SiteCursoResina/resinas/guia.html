@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Resina para Guia Cirúrgica</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            font-family: 'Roboto', sans-serif;
+            background-color: #064e3b; /* Deep Green background base */
+            color: white;
+        }
+
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            position: relative;
+            background-color: #064e3b; /* Deep Green */
+            overflow: hidden;
+        }
+
+        /* Medical/Clean Tech Background Theme - Green Variant */
+        .bg-medical-shape {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 65%;
+            height: 100%;
+            background-color: rgba(16, 185, 129, 0.05); /* Emerald 500 */
+            clip-path: polygon(20% 0, 100% 0, 100% 100%, 0% 100%);
+            z-index: 0;
+        }
+
+        .glow-green {
+            position: absolute;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            width: 600px;
+            height: 600px;
+            background-color: rgba(16, 185, 129, 0.1);
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+        }
+
+        .grid-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.07;
+            background-image: radial-gradient(#ffffff 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: 1;
+        }
+
+        /* Layout */
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            width: 100%;
+            height: 100%;
+            padding: 50px 60px;
+            gap: 50px;
+        }
+
+        /* Left Column: Visual & Identity */
+        .identity-col {
+            flex: 0 0 35%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            padding-right: 40px;
+        }
+
+        .number-tag {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 80px;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.05);
+            line-height: 1;
+            position: absolute;
+            top: 40px;
+            left: 40px;
+        }
+
+        .icon-container {
+            width: 140px;
+            height: 140px;
+            background-color: rgba(6, 78, 59, 0.5); /* Dark Green */
+            border: 2px solid #10b981; /* Emerald 500 */
+            border-radius: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-icon {
+            font-size: 64px;
+            color: #34d399; /* Emerald 400 */
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: white;
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .eng-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            font-weight: 300;
+            color: #a7f3d0; /* Emerald 200 */
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        .quick-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 16px;
+            background-color: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 50px;
+            color: #34d399;
+            font-size: 14px;
+            width: fit-content;
+            margin-bottom: 10px;
+        }
+
+        /* Right Column: Details */
+        .details-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .detail-card {
+            background-color: rgba(6, 78, 59, 0.6);
+            border-left: 4px solid #10b981;
+            border-radius: 0 12px 12px 0;
+            padding: 24px;
+            position: relative;
+            backdrop-filter: blur(5px);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .card-icon {
+            width: 32px;
+            height: 32px;
+            background-color: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            border-radius: 6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 12px;
+            font-size: 16px;
+        }
+
+        .card-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .card-content {
+            font-size: 16px;
+            color: #e2e8f0;
+            line-height: 1.5;
+            padding-left: 44px;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: start;
+            margin-bottom: 6px;
+        }
+
+        .list-bullet {
+            color: #10b981;
+            margin-right: 8px;
+            margin-top: 5px;
+            font-size: 12px;
+        }
+
+        /* Special Warning Box - Blue for Info/Sterilization */
+        .info-box {
+            background-color: rgba(59, 130, 246, 0.1); /* Blue low opacity */
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .info-icon {
+            color: #60a5fa;
+            font-size: 24px;
+            margin-right: 16px;
+        }
+
+        .info-text {
+            color: #bfdbfe;
+            font-size: 14px;
+        }
+        
+        /* Floating Element */
+        .scan-line {
+            position: absolute;
+            top: 20%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(16, 185, 129, 0.5);
+            box-shadow: 0 0 10px #10b981;
+            animation: scan 4s linear infinite;
+            z-index: 20;
+            opacity: 0;
+        }
+
+        @keyframes scan {
+            0% { top: 10%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 90%; opacity: 0; }
+        }
+
+        .model-mockup {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            opacity: 0.1;
+            font-size: 200px;
+            color: #10b981;
+            transform: rotate(-15deg);
+        }
+
+    </style>
+</head>
+<body>
+    <a href="../resinas/resina.html">
+<div class="slide-container">
+<!-- Background Elements -->
+<div class="bg-medical-shape"></div>
+<div class="glow-green"></div>
+<div class="grid-pattern"></div>
+<div class="model-mockup">
+<i class="fas fa-crosshairs"></i>
+</div>
+<div class="content-wrapper">
+<span class="number-tag">02</span>
+<!-- Left Column: Identity -->
+<div class="identity-col">
+<div class="icon-container">
+<i class="fas fa-crosshairs main-icon"></i> <!-- Icon changed to target/guide metaphor -->
+<!-- Scanning effect inside icon box -->
+<div class="scan-line"></div>
+</div>
+<div class="quick-tag">
+<p><i class="fas fa-check-circle" style="margin-right: 8px;"></i> Biocompatível &amp; Esterilizável</p>
+</div>
+<h1>Resina para<br/>Guia Cirúrgica</h1>
+<p class="eng-title">Surgical Guide</p>
+<p style="color: #a7f3d0; font-size: 16px; line-height: 1.6;">
+                Material de alta performance projetado para imprimir guias de perfuração de implantes com precisão milimétrica.
+            </p>
+</div>
+<!-- Right Column: Technical Details -->
+<div class="details-col">
+<!-- Characteristics Card -->
+<div class="detail-card">
+<div class="card-header">
+<div class="card-icon"><i class="fas fa-flask"></i></div>
+<p class="card-title">Características Principais</p>
+</div>
+<div class="card-content">
+<div class="list-item">
+<i class="fas fa-check list-bullet"></i>
+<p>Alta precisão dimensional para ajuste passivo.</p>
+</div>
+<div class="list-item">
+<i class="fas fa-check list-bullet"></i>
+<p>Biocompatível (Classe I ou IIa) para contato intraoral temporário.</p>
+</div>
+<div class="list-item">
+<i class="fas fa-check list-bullet"></i>
+<p>Resistente à autoclavagem sem deformação.</p>
+</div>
+</div>
+</div>
+<!-- Applications Card -->
+<div class="detail-card">
+<div class="card-header">
+<div class="card-icon"><i class="fas fa-user-md"></i></div>
+<p class="card-title">Aplicações Clínicas</p>
+</div>
+<div class="card-content">
+<div class="list-item">
+<i class="fas fa-chevron-right list-bullet"></i>
+<p>Guias cirúrgicos para implantes dentários.</p>
+</div>
+<div class="list-item">
+<i class="fas fa-chevron-right list-bullet"></i>
+<p>Guias de redução óssea.</p>
+</div>
+<div class="list-item">
+<i class="fas fa-chevron-right list-bullet"></i>
+<p>Gabaritos de perfuração.</p>
+</div>
+</div>
+</div>
+<!-- Warning / Protocol -->
+<div class="info-box">
+<i class="fas fa-pump-soap info-icon"></i>
+<div>
+<p style="font-weight: 700; color: #60a5fa; margin-bottom: 4px;">Protocolo de Segurança</p>
+<p class="info-text">
+                        Seguir rigorosamente as instruções do fabricante para lavagem e ciclo de esterilização (autoclave) para garantir a segurança biológica e precisão.
+                    </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</a>
+</body>
+</html>

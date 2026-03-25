@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Visão Geral das Categorias</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            font-family: 'Roboto', sans-serif;
+            background-color: #0f172a;
+            color: white;
+        }
+        
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background-color: #0B1121;
+            overflow: hidden;
+            padding: 40px 60px;
+        }
+
+        /* Background Effects */
+        .bg-glow-left {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            width: 600px;
+            height: 600px;
+            background-color: rgba(59, 130, 246, 0.08); /* Blue */
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+        }
+
+        .bg-glow-right {
+            position: absolute;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            width: 600px;
+            height: 600px;
+            background-color: rgba(16, 185, 129, 0.08); /* Emerald */
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+        }
+
+        .svg-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        /* Header */
+        .header-section {
+            z-index: 10;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #94a3b8;
+            font-weight: 300;
+        }
+
+        /* Main Content - Two Columns */
+        .content-wrapper {
+            display: flex;
+            flex: 1;
+            gap: 40px;
+            z-index: 10;
+            height: 100%;
+        }
+
+        .column {
+            flex: 1;
+            background-color: rgba(30, 41, 59, 0.4);
+            border-radius: 20px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .column-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .column-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            margin-right: 15px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .col-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .col-desc {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        /* Specific Column Styles */
+        .general-col .column-icon {
+            background-color: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        
+        .general-col {
+            border-top: 4px solid #3b82f6;
+        }
+
+        .dental-col .column-icon {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .dental-col {
+            border-top: 4px solid #10b981;
+        }
+
+        /* List Items */
+        .items-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            flex: 1;
+            align-content: start;
+        }
+
+        .item-card {
+            display: flex;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 12px 16px;
+            border-radius: 10px;
+            transition: transform 0.2s, background-color 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .general-col .item-card:hover {
+            background-color: rgba(59, 130, 246, 0.15);
+            border-color: rgba(59, 130, 246, 0.3);
+            transform: translateX(5px);
+        }
+
+        .dental-col .item-card:hover {
+            background-color: rgba(16, 185, 129, 0.15);
+            border-color: rgba(16, 185, 129, 0.3);
+            transform: translateX(5px);
+        }
+
+        .item-number {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            margin-right: 15px;
+            opacity: 0.4;
+            width: 20px;
+        }
+
+        .item-icon {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+            margin-right: 15px;
+            font-size: 14px;
+        }
+
+        .general-col .item-icon {
+            background-color: rgba(15, 23, 42, 0.6);
+            color: #60a5fa;
+        }
+
+        .dental-col .item-icon {
+            background-color: rgba(15, 23, 42, 0.6);
+            color: #34d399;
+        }
+
+        .item-name {
+            font-weight: 500;
+            font-size: 16px;
+            color: #f1f5f9;
+        }
+
+        .item-tag {
+            margin-left: auto;
+            font-size: 10px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background-color: rgba(255,255,255,0.05);
+            color: #cbd5e1;
+            text-transform: uppercase;
+        }
+
+        /* Decorative Center Icon */
+        .center-divider {
+            position: absolute;
+            top: 55%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background-color: #0f172a;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            z-index: 20;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Elements -->
+<div class="bg-glow-left"></div>
+<div class="bg-glow-right"></div>
+<svg class="svg-grid" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="40" id="grid" patternunits="userSpaceOnUse" width="40">
+<path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="0.5"></path>
+</pattern>
+</defs>
+<rect fill="url(#grid)" height="100%" width="100%"></rect>
+</svg>
+<!-- Header -->
+<div class="header-section">
+<h1>Visão Geral das Categorias</h1>
+<p class="subtitle">As resinas se dividem em dois grandes grupos conforme a aplicação</p>
+</div>
+<!-- Content -->
+<div class="content-wrapper">
+<!-- Left Column: General Resins -->
+<div class="column general-col">
+<div class="column-header">
+<div class="column-icon">
+<i class="fas fa-layer-group"></i>
+</div>
+<div>
+<p class="col-title">Resinas Gerais</p>
+<p class="col-desc">Para engenharia, design e prototipagem</p>
+</div>
+</div>
+<div class="items-grid">
+        <!-- Resina Padrão -->
+         <a href="../resinas/padrao.html">
+    <div class="item-card">
+<span class="item-number">01</span>
+<div class="item-icon"><i class="fas fa-cube"></i></div>
+<p class="item-name">Padrão (Standard)</p>
+<span class="item-tag">Visual</span>
+    </div></a>
+    <!-- Resina ABS -->
+    <a href="../resinas/abs.html">
+    <div class="item-card">
+        <span class="item-number">02</span>
+        <div class="item-icon"><i class="fas fa-shield-alt"></i></div>
+        <p class="item-name">ABS-Like</p>
+        <span class="item-tag">Impacto</span>
+    </div></a>
+    <!-- Resina Flex -->
+     <a href="../resinas/flex.html">
+<div class="item-card">
+<span class="item-number">03</span>
+<div class="item-icon"><i class="fas fa-wave-square"></i></div>
+<p class="item-name">Flexível (Flexible)</p>
+<span class="item-tag">Elástico</span>
+</div></a>
+    <!-- Resina Rigida -->
+     <a href="../resinas/rigida.html">
+<div class="item-card">
+<span class="item-number">04</span>
+<div class="item-icon"><i class="fas fa-hard-hat"></i></div>
+<p class="item-name">Rígida (Rigid)</p>
+<span class="item-tag">Estrutural</span>
+</div></a>
+    <!-- Resina HT -->
+     <a href="../resinas/ht.html">
+<div class="item-card">
+<span class="item-number">05</span>
+<div class="item-icon"><i class="fas fa-fire"></i></div>
+<p class="item-name">Alta Temperatura</p>
+<span class="item-tag">Térmico</span>
+</div></a>
+    <!-- Resina Fundivel -->
+     <a href="../resinas/fund.html">
+<div class="item-card">
+<span class="item-number">06</span>
+<div class="item-icon"><i class="fas fa-ring"></i></div>
+<p class="item-name">Fundível (Castable)</p>
+<span class="item-tag">Joalheria</span>
+</div></a>
+    <!-- Resina Biocompativel -->
+     <a href="../resinas/bio.html">
+<div class="item-card">
+<span class="item-number">07</span>
+<div class="item-icon"><i class="fas fa-leaf"></i></div>
+<p class="item-name">Biocompatível</p>
+<span class="item-tag">Médico</span>
+</div></a>
+</div>
+</div>
+<!-- Divider -->
+ <a href="../resinas/comp.html">
+<div class="center-divider">
+<i class="fas fa-exchange-alt"></i>
+</div></a>
+<!-- Right Column: Dental Resins -->
+<div class="column dental-col">
+<div class="column-header">
+<div class="column-icon">
+<i class="fas fa-tooth"></i>
+</div>
+<div>
+<p class="col-title">Resinas Odontológicas</p>
+<p class="col-desc">Especializadas, normatizadas (ISO/ANVISA)</p>
+</div>
+</div>
+<div class="items-grid">
+    <!-- Resina Modelo -->
+     <a href="../resinas/modelo.html">
+<div class="item-card">
+<span class="item-number">01</span>
+<div class="item-icon"><i class="fas fa-teeth"></i></div>
+<p class="item-name">Modelos</p>
+<span class="item-tag">Estudo</span>
+</div></a>
+    <!-- Resina Guias -->
+     <a href="../resinas/guia.html">
+<div class="item-card">
+<span class="item-number">02</span>
+<div class="item-icon"><i class="fas fa-crosshairs"></i></div>
+<p class="item-name">Guia Cirúrgica</p>
+<span class="item-tag">Implante</span>
+</div></a>
+    <!-- Resina Moldeira -->
+     <a href="../resinas/moldeira.html">
+<div class="item-card">
+<span class="item-number">03</span>
+<div class="item-icon"><i class="fas fa-box-open"></i></div>
+<p class="item-name">Moldeira</p>
+<span class="item-tag">Impressão</span>
+</div></a>
+    <!-- Resina Alinhadores -->
+     <a href="../resinas/alinhadores.html">
+<div class="item-card">
+<span class="item-number">04</span>
+<div class="item-icon"><i class="fas fa-smile"></i></div>
+<p class="item-name">Alinhadores</p>
+<span class="item-tag">Ortodontia</span>
+</div></a>
+    <!-- Resina Provisórios -->
+     <a href="../resinas/coroa.html">
+<div class="item-card">
+<span class="item-number">05</span>
+<div class="item-icon"><i class="fas fa-crown"></i></div>
+<p class="item-name">Coroas e Pontes</p>
+<span class="item-tag">Provisório</span>
+</div></a>
+    <!-- Resina Bruxismo -->
+     <a href="../resinas/oclusal.html">
+<div class="item-card">
+<span class="item-number">06</span>
+<div class="item-icon"><i class="fas fa-shield-virus"></i></div>
+<p class="item-name">Placas Oclusais</p>
+<span class="item-tag">Bruxismo</span>
+</div></a>
+    <!-- Resina Total -->
+     <a href="../resinas/dentadura.html">
+<div class="item-card">
+<span class="item-number">07</span>
+<div class="item-icon"><i class="fas fa-teeth-open"></i></div>
+<p class="item-name">Dentaduras</p>
+<span class="item-tag">Total</span>
+</div></a>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+    body{margin:0;background:#ffffff;}
+    .slide{
+      width:100vw;height:100vh;display:flex;
+      font-family:"Source Sans 3","Open Sans",Arial,sans-serif;
+      color:#0f172a;background:#ffffff;
+    }
+    .title-font{font-family:"Montserrat",Arial,sans-serif;}
+  </style>
+</head>
+<body>
+<div class="slide">
+<!-- Left visual rail -->
+<div class="h-full" style="width:88px;background:#0b2a5b;"></div>
+<!-- Main -->
+<div class="flex-1 h-full flex">
+<!-- Content -->
+<div class="flex-1 h-full px-14 py-12 flex flex-col" style="background:#ffffff;">
+<!-- Header -->
+<div class="flex items-start justify-between">
+<div class="flex items-center space-x-3">
+    <!-- button voltar -->
+     <a href="../CursoResina/pg9.html">
+<div class="flex items-center justify-center rounded-lg" style="width:44px;height:44px;background:#e9f7f1;border:1px solid #bfe8d4;">
+<i class="fa-solid fa-screwdriver-wrench" style="color:#0f9d74;font-size:20px;"></i>
+</div></a>
+<div class="flex flex-col">
+<p class="text-sm tracking-wide" style="color:#334155;">Edição de malha • Preparação de STL para CAD/Impressão</p>
+<p class="text-xs" style="color:#64748b;">Meshmixer como etapa intermediária no workflow odontológico</p>
+</div>
+</div>
+<div class="flex items-center space-x-2">
+<div class="rounded-full" style="width:10px;height:10px;background:#0f9d74;"></div>
+<p class="text-sm" style="color:#334155;">Ferramenta complementar</p>
+</div>
+</div>
+<!-- Title -->
+<div class="mt-7">
+<p class="title-font text-4xl" style="font-weight:800;color:#0b2a5b;">Meshmixer no contexto odontológico</p>
+<p class="mt-2 text-lg" style="color:#334155;max-width:980px;">
+            Use-o para <span style="font-weight:700;color:#0f172a;">limpar, reparar e estabilizar</span> malhas (STL/OBJ)
+            antes do CAD odontológico e do slicing — com foco em <span style="font-weight:700;color:#0f172a;">malha “watertight”</span>.
+          </p>
+</div>
+<!-- Main grid -->
+<div class="mt-6 flex-1 grid grid-cols-12 gap-8">
+<!-- Left: bullets -->
+<div class="col-span-7 flex flex-col space-y-5">
+<!-- Card 1 -->
+<div class="rounded-2xl p-6" style="background:#ffffff;border:1px solid #e2e8f0;">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="flex items-center justify-center rounded-lg" style="width:42px;height:42px;background:#f1f5f9;border:1px solid #e2e8f0;">
+<i class="fa-solid fa-magnifying-glass" style="color:#0b2a5b;font-size:18px;"></i>
+</div>
+<div>
+<p class="text-base" style="font-weight:800;color:#0f172a;">1) Limpeza + inspeção e reparo</p>
+<p class="text-xs" style="color:#64748b;">Remover ruído e corrigir problemas estruturais</p>
+</div>
+</div>
+<div class="rounded-full px-3 py-1" style="background:#e9f7f1;border:1px solid #bfe8d4;">
+<p class="text-xs" style="color:#0f9d74;font-weight:800;">QUALIDADE</p>
+</div>
+</div>
+<div class="mt-4 grid grid-cols-2 gap-3">
+<div class="rounded-xl p-3" style="background:#f8fafc;border:1px solid #e2e8f0;">
+<p class="text-sm" style="color:#0f172a;font-weight:700;">Analysis → Inspector</p>
+<p class="text-xs mt-1" style="color:#64748b;">Detecta e corrige: furos, interseções, geometria inconsistente</p>
+</div>
+<div class="rounded-xl p-3" style="background:#f8fafc;border:1px solid #e2e8f0;">
+<p class="text-sm" style="color:#0f172a;font-weight:700;">Select / Lasso + Delete</p>
+<p class="text-xs mt-1" style="color:#64748b;">Remove artefatos (língua, bochecha, ruídos do scan)</p>
+</div>
+<div class="rounded-xl p-3" style="background:#f8fafc;border:1px solid #e2e8f0;">
+<p class="text-sm" style="color:#0f172a;font-weight:700;">Smooth</p>
+<p class="text-xs mt-1" style="color:#64748b;">Suavização pontual (evite excesso para não perder detalhe)</p>
+</div>
+<div class="rounded-xl p-3" style="background:#f8fafc;border:1px solid #e2e8f0;">
+<p class="text-sm" style="color:#0f172a;font-weight:700;">View → Wireframe</p>
+<p class="text-xs mt-1" style="color:#64748b;">Ajuda a visualizar topologia, falhas e densidade de malha</p>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="rounded-2xl p-6" style="background:#ffffff;border:1px solid #e2e8f0;">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="flex items-center justify-center rounded-lg" style="width:42px;height:42px;background:#f1f5f9;border:1px solid #e2e8f0;">
+<i class="fa-solid fa-crop-simple" style="color:#0b2a5b;font-size:18px;"></i>
+</div>
+<div>
+<p class="text-base" style="font-weight:800;color:#0f172a;">2) Recorte, base e solidificação</p>
+<p class="text-xs" style="color:#64748b;">Padronizar geometria e deixar a peça imprimível</p>
+</div>
+</div>
+<div class="rounded-full px-3 py-1" style="background:#f1f5f9;border:1px solid #e2e8f0;">
+<p class="text-xs" style="color:#0b2a5b;font-weight:800;">PREP</p>
+</div>
+</div>
+<div class="mt-4 space-y-3">
+<div class="flex items-start space-x-3">
+<div class="rounded-full mt-2" style="width:8px;height:8px;background:#0f9d74;"></div>
+<div>
+<p class="text-sm" style="color:#0f172a;font-weight:700;">Edit → Plane Cut</p>
+<p class="text-xs" style="color:#64748b;">Recorte para remover excesso de gengiva/áreas irrelevantes e definir a base</p>
+</div>
+</div>
+<div class="flex items-start space-x-3">
+<div class="rounded-full mt-2" style="width:8px;height:8px;background:#0f9d74;"></div>
+<div>
+<p class="text-sm" style="color:#0f172a;font-weight:700;">Edit → Make Solid</p>
+<p class="text-xs" style="color:#64748b;">Gera malha fechada (“watertight”). Ajustar Accuracy e Mesh Density conforme necessidade</p>
+</div>
+</div>
+<div class="flex items-start space-x-3">
+<div class="rounded-full mt-2" style="width:8px;height:8px;background:#0f9d74;"></div>
+<div>
+<p class="text-sm" style="color:#0f172a;font-weight:700;">Edit → Boolean</p>
+<p class="text-xs" style="color:#64748b;">Combinar/subtrair volumes (alívios, encaixes, pinos, bases simples)</p>
+</div>
+</div>
+</div>
+<div class="mt-4 rounded-xl px-4 py-3" style="background:#082247;border:1px solid rgba(255,255,255,0.12);">
+<p class="text-xs" style="color:#cbd5e1;">
+<span style="font-weight:800;color:#ffffff;">Dica:</span> mantenha o refinamento local. Em odontologia, “detalhe preservado” vale mais do que “superfície perfeita”.
+                </p>
+</div>
+</div>
+</div>
+<!-- Right: process diagram + export -->
+<div class="col-span-5 flex flex-col space-y-6">
+<!-- Flow mini -->
+<div class="rounded-2xl p-6" style="background:#f8fafc;border:1px solid #e2e8f0;">
+<div class="flex items-center justify-between">
+<p class="text-sm uppercase tracking-wider" style="color:#64748b;font-weight:800;">Fluxo típico no Meshmixer</p>
+<div class="flex items-center space-x-2">
+<i class="fa-solid fa-link" style="color:#0b2a5b;font-size:14px;"></i>
+<p class="text-xs" style="color:#64748b;">Entrada → saída</p>
+</div>
+</div>
+<div class="mt-5 space-y-3">
+<div class="flex items-center justify-between rounded-xl px-4 py-3" style="background:#ffffff;border:1px solid #dbe3ef;">
+<div class="flex items-center space-x-3">
+<div class="flex items-center justify-center rounded-lg" style="width:36px;height:36px;background:#ffffff;border:1px solid #dbe3ef;">
+<i class="fa-solid fa-file-arrow-up" style="color:#0b2a5b;font-size:14px;"></i>
+</div>
+<div>
+<p class="text-sm" style="font-weight:800;color:#0f172a;">Importar</p>
+<p class="text-xs" style="color:#64748b;">STL/OBJ/PLY</p>
+</div>
+</div>
+<p class="text-xs" style="color:#0f9d74;font-weight:800;">File</p>
+</div>
+<div class="flex items-center justify-between rounded-xl px-4 py-3" style="background:#ffffff;border:1px solid #dbe3ef;">
+<div class="flex items-center space-x-3">
+<div class="flex items-center justify-center rounded-lg" style="width:36px;height:36px;background:#ffffff;border:1px solid #dbe3ef;">
+<i class="fa-solid fa-stethoscope" style="color:#0b2a5b;font-size:14px;"></i>
+</div>
+<div>
+<p class="text-sm" style="font-weight:800;color:#0f172a;">Inspecionar + reparar</p>
+<p class="text-xs" style="color:#64748b;">holes • normais • artefatos</p>
+</div>
+</div>
+<p class="text-xs" style="color:#0f9d74;font-weight:800;">Analysis</p>
+</div>
+<div class="flex items-center justify-between rounded-xl px-4 py-3" style="background:#ffffff;border:1px solid #dbe3ef;">
+<div class="flex items-center space-x-3">
+<div class="flex items-center justify-center rounded-lg" style="width:36px;height:36px;background:#ffffff;border:1px solid #dbe3ef;">
+<i class="fa-solid fa-ruler" style="color:#0b2a5b;font-size:14px;"></i>
+</div>
+<div>
+<p class="text-sm" style="font-weight:800;color:#0f172a;">Recortar + base</p>
+<p class="text-xs" style="color:#64748b;">Plane Cut + ajustes</p>
+</div>
+</div>
+<p class="text-xs" style="color:#0f9d74;font-weight:800;">Edit</p>
+</div>
+<div class="flex items-center justify-between rounded-xl px-4 py-3" style="background:#ffffff;border:1px solid #dbe3ef;">
+<div class="flex items-center space-x-3">
+<div class="flex items-center justify-center rounded-lg" style="width:36px;height:36px;background:#ffffff;border:1px solid #dbe3ef;">
+<i class="fa-solid fa-cube" style="color:#0b2a5b;font-size:14px;"></i>
+</div>
+<div>
+<p class="text-sm" style="font-weight:800;color:#0f172a;">Fechar + solidificar</p>
+<p class="text-xs" style="color:#64748b;">Make Solid (watertight)</p>
+</div>
+</div>
+<p class="text-xs" style="color:#0f9d74;font-weight:800;">Edit</p>
+</div>
+</div>
+</div>
+<!-- Export / checkpoints -->
+    <a href="../software/limt.html">
+<div class="rounded-2xl p-6" style="background:#0b2a5b;">
+<div class="flex items-center space-x-3">
+<div class="flex items-center justify-center rounded-lg" style="width:42px;height:42px;background:#0f9d74;">
+<i class="fa-solid fa-file-export" style="color:#ffffff;font-size:18px;"></i>
+</div>
+<div>
+<p class="title-font text-base" style="font-weight:800;color:#ffffff;">Exportação + checkpoints</p>
+<p class="text-xs" style="color:#cbd5e1;">Garanta compatibilidade com CAD/slicer e evite retrabalho</p>
+</div>
+</div>
+<div class="mt-4 grid grid-cols-2 gap-3">
+<div class="rounded-xl p-4" style="background:#082247;border:1px solid rgba(255,255,255,0.12);">
+<p class="text-sm" style="color:#ffffff;font-weight:800;">File → Export</p>
+<p class="text-xs mt-1" style="color:#cbd5e1;">STL (padrão) • OBJ (quando necessário)</p>
+</div>
+<div class="rounded-xl p-4" style="background:#082247;border:1px solid rgba(255,255,255,0.12);">
+<p class="text-sm" style="color:#ffffff;font-weight:800;">Escala &amp; orientação</p>
+<p class="text-xs mt-1" style="color:#cbd5e1;">Validar mm vs inch + posicionamento no eixo</p>
+</div>
+<div class="rounded-xl p-4" style="background:#082247;border:1px solid rgba(255,255,255,0.12);">
+<p class="text-sm" style="color:#ffffff;font-weight:800;">Watertight</p>
+<p class="text-xs mt-1" style="color:#cbd5e1;">Sem aberturas/auto-interseções antes do slicer</p>
+</div>
+<div class="rounded-xl p-4" style="background:#082247;border:1px solid rgba(255,255,255,0.12);">
+<p class="text-sm" style="color:#ffffff;font-weight:800;">Preservar detalhes</p>
+<p class="text-xs mt-1" style="color:#cbd5e1;">Evitar suavização global em margens/anatomia</p>
+</div>
+</div>
+<div class="mt-4 rounded-xl px-4 py-3" style="background:#0f9d74;">
+<p class="text-sm" style="color:#ffffff;">
+<span style="font-weight:900;">Entrega ideal:</span> STL limpo, fechado, orientado e pronto para CAD odontológico ou slicing.
+                </p>
+</div>
+</div></a>
+</div>
+</div>
+<!-- Footer -->
+<div class="pt-5 flex items-center justify-between" style="border-top:1px solid #e2e8f0;">
+<p class="text-xs" style="color:#64748b;">Use o Meshmixer como “ponte”: do scan bruto para um arquivo confiável</p>
+<p class="text-xs" style="color:#64748b;">Slide 3 • Meshmixer</p>
+</div>
+</div>
+<!-- Right accent panel -->
+<div class="h-full" style="width:74px;background:#f1f5f9;border-left:1px solid #e2e8f0;">
+<div class="h-full flex flex-col justify-between items-center py-10">
+<div class="flex flex-col items-center space-y-10">
+<div class="rounded-full" style="width:12px;height:12px;background:#0f9d74;"></div>
+<div class="rounded-full" style="width:12px;height:12px;background:#cbd5e1;"></div>
+<div class="rounded-full" style="width:12px;height:12px;background:#0b2a5b;"></div>
+</div>
+<div class="transform -rotate-90">
+<p class="text-xs tracking-widest" style="color:#94a3b8;">MALHA • REPARO • EXPORTAÇÃO</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

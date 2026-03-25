@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SLA - Stereolithography</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&amp;family=Roboto+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+        :root {
+            --bg-dark: #0f172a;
+            --accent-purple: #a855f7;
+            --accent-blue: #3b82f6;
+            --accent-orange: #f97316;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --text-light: #f8fafc;
+            --text-gray: #94a3b8;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            position: relative;
+            /* Background image placeholder */
+            background-image: url("https://www.genspark.ai/image_placeholder.png");
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Overlay */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.95);
+            z-index: 1;
+        }
+
+        /* Glow Effects */
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 2;
+            opacity: 0.4;
+        }
+
+        .glow-1 { top: -100px; left: -100px; width: 500px; height: 500px; background: var(--accent-blue); }
+        .glow-2 { bottom: -100px; right: -100px; width: 600px; height: 600px; background: var(--accent-purple); }
+
+        /* Main Container */
+        .slide-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            padding: 50px 80px;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+        }
+
+        /* Header */
+        header {
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin: 0;
+            letter-spacing: -1px;
+            line-height: 1;
+        }
+
+        h1 span {
+            color: var(--accent-blue);
+        }
+
+        .subtitle {
+            font-family: 'Roboto Mono', monospace;
+            color: var(--text-gray);
+            font-size: 16px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+            height: 100%;
+        }
+
+        /* Left Column: How it Works */
+        .left-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .process-box {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 20px;
+            position: relative;
+        }
+
+        .process-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-blue), var(--accent-purple));
+            border-radius: 4px 0 0 4px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            color: var(--accent-blue);
+        }
+
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            color: var(--text-gray);
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .step-number {
+            font-family: 'Roboto Mono', monospace;
+            color: var(--accent-blue);
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 18px;
+            min-width: 24px;
+        }
+
+        /* Right Column: Pros/Cons */
+        .right-col {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .card {
+            flex: 1;
+            border-radius: 16px;
+            padding: 25px 30px;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+
+        .card-pros {
+            background: rgba(16, 185, 129, 0.08); /* Green tint */
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .card-cons {
+            background: rgba(239, 68, 68, 0.08); /* Red tint */
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-weight: 700;
+            font-size: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pros-header { color: var(--accent-green); }
+        .cons-header { color: var(--accent-red); }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 16px;
+            color: var(--text-light);
+        }
+
+        .feature-icon {
+            margin-right: 15px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+        }
+
+        .icon-check { background: rgba(16, 185, 129, 0.2); color: var(--accent-green); }
+        .icon-cross { background: rgba(239, 68, 68, 0.2); color: var(--accent-red); }
+
+        /* Historical Note */
+        .historical-note {
+            margin-top: auto;
+            font-size: 12px;
+            color: var(--text-gray);
+            font-family: 'Roboto Mono', monospace;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 15px;
+            opacity: 0.7;
+        }
+
+        /* 3D Model Placeholder Graphic */
+        .laser-graphic {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            width: 100px;
+            height: 100px;
+            opacity: 0.1;
+            font-size: 80px;
+            color: var(--accent-blue);
+        }
+
+    </style>
+</head>
+<body>
+    <a href="../AppFluxoImpressao/pg6.html">
+<div class="overlay"></div>
+<div class="glow-orb glow-1"></div>
+<div class="glow-orb glow-2"></div>
+<div class="slide-container">
+<!-- Header -->
+<header>
+<div>
+<p class="subtitle">Tecnologia Pioneira</p>
+<h1><span>SLA</span> Stereolithography</h1>
+</div>
+<div style="text-align: right;">
+<span class="text-3xl text-gray-500"><i class="fa-solid fa-cube"></i></span>
+</div>
+</header>
+<!-- Main Content -->
+<div class="content-grid">
+<!-- Left Column -->
+<div class="left-col">
+<div class="description mb-6">
+<p class="text-lg text-gray-300 font-light leading-relaxed">
+                        A tecnologia SLA, desenvolvida por Chuck Hull na década de 1980, foi a <strong>primeira técnica de impressão 3D</strong> da história e permanece como referência de qualidade.
+                    </p>
+</div>
+<div class="process-box">
+<div class="section-title">
+<i class="fa-solid fa-microchip"></i>
+                        Como Funciona
+                    </div>
+<ul class="step-list">
+<li class="step-item">
+<span class="step-number">01</span>
+<p>Um <strong>laser UV</strong> de alta precisão desenha o perfil da camada na resina.</p>
+</li>
+<li class="step-item">
+<span class="step-number">02</span>
+<p>A resina líquida <strong>solidifica instantaneamente</strong> onde o laser toca.</p>
+</li>
+<li class="step-item">
+<span class="step-number">03</span>
+<p>A plataforma se move verticalmente para formar a próxima camada sobre a anterior.</p>
+</li>
+</ul>
+</div>
+<div class="historical-note">
+<i class="fa-regular fa-clock mr-2"></i> PIONEIRISMO: PATENTEADA EM 1986 POR CHUCK HULL (3D SYSTEMS)
+                </div>
+</div>
+<!-- Right Column -->
+<div class="right-col">
+<!-- Vantagens -->
+<div class="card card-pros">
+<div class="card-header pros-header">
+<span>Vantagens</span>
+<i class="fa-solid fa-thumbs-up"></i>
+</div>
+<ul class="feature-list">
+<li class="feature-item">
+<span class="feature-icon icon-check"><i class="fa-solid fa-check"></i></span>
+<p><strong>Precisão Extrema:</strong> O ponto do laser permite detalhes microscópicos.</p>
+</li>
+<li class="feature-item">
+<span class="feature-icon icon-check"><i class="fa-solid fa-check"></i></span>
+<p><strong>Superfícies Lisas:</strong> Acabamento superior, ideal para moldes e joias.</p>
+</li>
+<li class="feature-item">
+<span class="feature-icon icon-check"><i class="fa-solid fa-check"></i></span>
+<p><strong>Geometrias Complexas:</strong> Alta fidelidade dimensional em peças pequenas.</p>
+</li>
+</ul>
+</div>
+<!-- Desvantagens -->
+<div class="card card-cons">
+<div class="card-header cons-header">
+<span>Desvantagens</span>
+<i class="fa-solid fa-thumbs-down"></i>
+</div>
+<ul class="feature-list">
+<li class="feature-item">
+<span class="feature-icon icon-cross"><i class="fa-solid fa-xmark"></i></span>
+<p><strong>Processo Lento:</strong> O laser precisa "desenhar" cada linha individualmente.</p>
+</li>
+<li class="feature-item">
+<span class="feature-icon icon-cross"><i class="fa-solid fa-xmark"></i></span>
+<p><strong>Custo Elevado:</strong> Equipamentos e manutenção profissional são caros.</p>
+</li>
+<li class="feature-item">
+<span class="feature-icon icon-cross"><i class="fa-solid fa-xmark"></i></span>
+<p><strong>Volume de Construção:</strong> Geralmente menor que tecnologias FDM ou LCD.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+    </a>
+</body>
+</html>
